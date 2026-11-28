@@ -189,6 +189,7 @@ Across 23 completed issues, 27 merged PRs, and 40 recent CI/CD runs (97.5% pass 
 | **5. Security & Secret Hygiene** | Zero hardcoded secrets; RBAC & data isolation verified live | **PASS** | Credentials stored exclusively in GCP Secret Manager; live `BR-07` (`403`) & `BR-08` (`403`) verified (`EVD-PD-09`, `EVD-PD-10`) |
 | **6. Documentation & Contracts** | Specs, contracts, traceability, STS & peer review logs current | **PASS** | `srs.md`, `features.md`, `system-sds.md`, `traceability.md`, `contracts.md`, `tests.md`, `change-impact.md`, `reviewer.md` updated to `v1.3.0+` |
 | **7. Post-Deployment Live Verification** | Live Cloud Run checks pass on changed + preserved behaviors | **PASS** | `EVD-PD-01`–`EVD-PD-12` all PASS on `singslot-00007-vd5` (`post-deploy-checks.md`) |
+| **8. README & Setup/Run Instructions** | README and local setup/run instructions are complete and consistent with the current environment configuration | **PASS** | `README.md`, `server/.env.example`, `docker-compose.yml`, and documented local development steps verified |
 
 - **Manual Post-Deployment Verification:** `12/12` checks passed (`EVD-PD-01`–`EVD-PD-12`), `0` failed, `0` skipped. This includes changed booking/pricing rules (`BR-01`, `BR-04`, `BR-11`, `BR-12`), preserved Sprint 1 RBAC/ownership (`BR-07`, `BR-08`), and Staff Master Schedule verification.
 - **Defect Status:** `0` open defects.
@@ -240,6 +241,6 @@ Across 23 completed issues, 27 merged PRs, and 40 recent CI/CD runs (97.5% pass 
 
 ### D.6 Known Limitations
 
-1. **Deferred Sprint 3 Features:** Self-Registration (`F-11`, currently in open PR #54), Room Management CRUD (`F-12`), Utilization Reports (`F-13`), and CORS hardening (`F-14` / `TD-01`) are intentionally outside Sprint 1/Lab 7 scope and scheduled for Deliverable 2/Final Release.
+1. **Deferred Sprint 3 Features:** `F-11` Customer Self-Registration was merged in PR #54 on `2026-11-27`. Remaining work includes Room Management CRUD (`F-12`), Utilization Reports (`F-13`), and CORS hardening (`F-14` / `TD-01`), which are scheduled for the Final Release.
 2. **Demo Account Model:** Production authentication relies on seeded synthetic accounts (`customer1`, `customer2`, `staff`) managed via GCP Secret Manager; no real payment gateway or email/SMS notification service is integrated.
 3. **Single-Region Demo Sizing:** Cloud Run and Cloud SQL run on minimal single-region (`asia-southeast1`) course-budget tiers without multi-region failover or load-test autoscaling guarantees.

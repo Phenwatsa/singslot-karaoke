@@ -23,7 +23,7 @@
 | :---------: | :---------------------------------------------------------------------------------------------- | :-----------: | :----------: | :---------------------------------------- | :----------------------------------------------------------------------------------- | :----------: | :----------------------------: |
 | **Issue 1** (#45) | `[Lab 7 - Issue 1] Sprint 1 Adaptive Change Request, Impact Analysis & Contract Revision`       | `@Phenwatsa`  | `@lephirada` | `docs/lab7-issue-1-contract-impact`       | [PR #49](https://github.com/Phenwatsa/singslot-karaoke/pull/49) (`sprint-1-staging`) |  **Merged**  |    **Approved (`17a5a53`)**    |
 | **Issue 2** (#47) | `[Lab 7 - Issue 2] TDD Implementation (RED/GREEN), Regression Verification & Cloud Run Release` | `@lephirada`  | `@Phenwatsa` | `feat/lab7-issue-2-booking-rules-pricing` | [PR #50](https://github.com/Phenwatsa/singslot-karaoke/pull/50) $\rightarrow$ [PR #51](https://github.com/Phenwatsa/singslot-karaoke/pull/51) (`v0.1.2-lab7`) |  **Merged**  | **Approved (`aa8fa59` / `7ddc0a0`)** |
-| **Issue 3** (#48) | `[Lab 7 - Issue 3] Post-Deployment Verification, Engineering Metrics & Release Readiness`       | `@Phenwatsa`  | `@lephirada` | `docs/lab7-issue-3-metrics-readiness`     | `sprint-1-staging` *(PR Pending)*                                                    | **In Review** |   Pending `@lephirada` Review  |
+| **Issue 3** (#48) | `[Lab 7 - Issue 3] Post-Deployment Verification, Engineering Metrics & Release Readiness`       | `@Phenwatsa`  | `@lephirada` | `docs/lab7-issue-3-metrics-readiness`     | [PR #56](https://github.com/Phenwatsa/singslot-karaoke/pull/56) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`3667f6f`)** |
 
 ---
 
@@ -101,22 +101,58 @@
 ### 📌 Lab 7 — Issue 3: Post-Deployment Verification, Engineering Metrics & Release Readiness
 
 - **GitHub Issue:** [Issue #48](https://github.com/Phenwatsa/singslot-karaoke/issues/48)
+- **PR Link:** [PR #56](https://github.com/Phenwatsa/singslot-karaoke/pull/56)
 - **Branch:** `docs/lab7-issue-3-metrics-readiness`
 - **Primary Owner:** `@Phenwatsa`
 - **Reviewer:** `@lephirada`
 - **PR Target:** `sprint-1-staging`
-- **Date Submitted:** `2026-11-27`
-- **Status:** **Ready for Peer Review**
+- **Reviewed Commit SHA:** `3667f6f0f84fee4e00553c685629327c30be1a21`
+- **Review Date:** `2026-11-28` (`2026-11-28T15:50:39Z`)
+- **Status:** **Approved**
+- **Verdict:** **Ready to Merge**
 
 #### 🔍 Review Discussion & Verification Notes
 
-- **Developer (`@Phenwatsa`):**
+- **Developer (`@Phenwatsa`) — Initial Submission (`01bd0c8` → `64898a2`):**
 
   > Completed Lab 7 Issue #48 deliverables:
   > 1. **Post-Deployment Live Checks (`docs/labs/lab-07/post-deploy-checks.md`):** Verified active Cloud Run revision `singslot-00007-vd5` (`6d0f23cc`, `sha256:d898f7a8...`) across all 12 checks (`EVD-PD-01`–`EVD-PD-12`) covering `hourlyRate`, server-authoritative `totalPrice` with tamper rejection (`BK-20261220-HQL6`, `700 THB`), Peak-Hour 3h cap (`400 PEAK_DURATION_EXCEEDED`), 60-minute cutoff (`400 CANNOT_BOOK_PAST_SLOT`), 6-hour daily quota (`409 DAILY_QUOTA_EXCEEDED`), preserved `BR-07`/`BR-08` `403` isolation, Staff Master Schedule visibility, and clean cancellation teardown. Archived sanitized screenshots in `docs/screenshots/lab-07/`.
-  > 2. **Engineering Metrics & Release Readiness (`docs/labs/lab-07/metrics-readiness.md`):** Compiled 5 dated, offline-reconcilable metrics (`23` completed issues, `27` merged PRs, `130/130` passing tests, `0` open defects, `39/40` recent CI/CD runs / `27/27` in Lab 7–Sprint 2 window) with an 81-word (`<= 100`) action plan, honest `READY` Release Readiness Checklist, separate Technical Debt register (`TD-01`–`TD-03`), full Version Traceability Table (`v0.1.0-sprint1` $\rightarrow$ `v0.1.2-lab7` $\rightarrow$ `v0.2.0-sprint2`), concise retrospective, contribution summary, and known limitations.
+  > 2. **Engineering Metrics & Release Readiness (`docs/labs/lab-07/metrics-readiness.md`):** Compiled 5 dated, offline-reconcilable metrics (`23` completed issues, `27` merged PRs, `130/130` passing tests, `0` open defects, `39/40` recent CI/CD runs / `27/27` in Lab 7–Sprint 2 window) with per-item source tables (`M1`, `M2`, `M5`), an 81-word (`<= 100`) action plan focused on `TD-01`, honest `READY` Release Readiness Checklist (including manual verification and defect summary), separate Technical Debt register (`TD-01`–`TD-03` with explicit priorities), full Version Traceability Table (`v0.1.0-sprint1` $\rightarrow$ `v0.1.2-lab7` $\rightarrow$ `v0.2.0-sprint2`), concise retrospective, contribution summary, and known limitations.
   >
   > Ready for `@lephirada` peer review.
 
-- **Reviewer (`@lephirada`):**
-  - *Pending peer review on GitHub PR.*
+- **Reviewer (`@lephirada`) — Pre-Approval Review Findings (Requested Changes):**
+
+  > Two remaining items must be updated before approval:
+  > 1. **README & Setup/Run Instructions:** Add an explicit verification gate in the Release Readiness Checklist (`D.1`) confirming that `README.md` and local setup/configuration/run instructions are complete and consistent with the current environment.
+  > 2. **`F-11` / PR #54 Current Status:** Section `D.6` (and the PR #56 description) still describe `F-11` as "currently in open PR #54", whereas PR #54 was already merged on `2026-11-27 12:33:50 ICT`. Keep the historical `2026-11-27 12:30 ICT` metrics snapshot unchanged, and update `D.6` and the PR description to reflect the merged status of PR #54.
+
+- **Developer Response (`@Phenwatsa`) — Revisions (`26e8ea4`, `bf8c384`, `3667f6f`):**
+
+  > Resolved both items:
+  > 1. Added Row 8 (**README & Setup/Run Instructions — `PASS`**) to Section `D.1` and updated Section `D.6` item 1 in `docs/labs/lab-07/metrics-readiness.md` to record that `F-11` (PR #54) merged on `2026-11-27`, while preserving the `12:30 ICT` metrics snapshot (`26e8ea4`).
+  > 2. Updated `README.md` environment variables (`STAFF_PASSWORD`, `CUSTOMER_PASSWORD`) and setup/build instructions (`bf8c384`), and cleanly merged `sprint-1-staging` README updates from PR #54 (`3667f6f`).
+  > 3. Updated the PR #56 description to reflect PR #54's merged status and the verified `81`-word Part C action plan. Ready for final re-check.
+
+- **Reviewer (`@lephirada`) — Final Approval (`2026-11-28T15:50:39Z`, Commit `3667f6f`):**
+
+  > Approved.
+  >
+  > The Lab 7 Issue 3 deliverables have been reviewed and meet the required submission criteria.
+  >
+  > - Post-deployment verification includes 12 documented checks with supporting evidence.
+  > - All five engineering metrics are supported by embedded source tables and are reconcilable.
+  > - The action plan meets the 100-word limit and identifies a responsible owner and milestone.
+  > - The release readiness checklist, technical debt register, version traceability, and retrospective are complete.
+  > - README and setup/run instructions are documented.
+  > - No exposed credentials or secrets were identified in the submitted evidence.
+  > - CI & Docker Build passed on the latest commit.
+  >
+  > No blocking issues remain. Approved for merge into sprint-1-staging.
+  - **Status:** **Approved**
+
+- **Developer Response (`@Phenwatsa`):**
+
+  > Thank you `@lephirada` for the thorough review and approval! Recorded the full review discussion, revisions, and approval verdict in `docs/labs/lab-07/reviewer.md`. PR #56 is ready to merge into `sprint-1-staging`.
+
+- **Outcome:** PR #56 approved by `@lephirada` on `2026-11-28` (`3667f6f`) and cleared for merge into `sprint-1-staging`.

@@ -3,7 +3,7 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Topic 1:** Appointment and Scheduling System  
 > **Team:** 2 Students (@Phenwatsa & @lephirada)  
-> **Status:** Maintained Production Release (`v0.2.0-sprint2` — Sprint 1 + Lab 7 Rules/Pricing + Sprint 2 Operations)  
+> **Status:** Deliverable 2 Staging Candidate (`feat/sprint3-and-d2-release` — Sprint 1 + Lab 5–7 + Sprint 2 + Sprint 3 `F-11`; target release tag: `v0.3.0-rc1` pending Release PR)  
 
 ---
 
@@ -15,18 +15,16 @@ SingSlot is a full-stack web reservation platform tailored for a single-venue pr
 
 ## 📚 Project Documentation
 
-All formal software engineering specifications and lab evidence are maintained under the [`docs/`](./docs/) directory:
+All formal software engineering specifications and sprint artifacts are maintained under the [`docs/`](./docs/) directory (`v1.4.0`):
 
-- [**Software Requirements Specification (SRS)**](./docs/system-specifications/srs.md): Product scope, actors, `FR-01`–`FR-14`, `BR-01`–`BR-12`, and `NFR-01`–`NFR-05`.
-- [**Feature Catalog**](./docs/system-specifications/features.md): Baseline features `F-01` through `F-14` mapped across 3 sprints.
-- [**Requirements Traceability Matrix**](./docs/system-specifications/traceability.md): Bidirectional traceability mapping requirements, business rules, and acceptance criteria to automated test IDs.
-- [**System-Level Design Specification (SDS)**](./docs/system-specifications/system-sds.md): Decoupled architecture, ERD, database constraints, pessimistic locking (`users` → `rooms` `FOR UPDATE`), and API conventions.
-- [**Three-Sprint Development Plan**](./docs/sprints/plan.md): 3-sprint roadmap, video milestones, and feasibility justification.
-- [**Sprint 1 Engineering Contracts (v1.3.0)**](./docs/sprints/sprint-1/contracts.md): Maintained Sprint 1 API contracts, Acceptance Criteria, and Software Test Specifications (including Lab 7 rules & pricing).
-- [**Sprint 2 & 3 Contracts**](./docs/sprints/sprint-2/contracts.md): Walk-in (`F-07`), Cancel/Reschedule (`F-08`), Room Blocks (`F-09`), and Search (`F-10`).
-- [**Lab 7 Maintenance & Release Readiness**](./docs/labs/lab-07/metrics-readiness.md): Change Impact Analysis ([`change-impact.md`](./docs/labs/lab-07/change-impact.md)), Post-Deployment Live Verification ([`post-deploy-checks.md`](./docs/labs/lab-07/post-deploy-checks.md)), Engineering Metrics, and Release Readiness Review.
+- [**Software Requirements Specification (SRS)**](./docs/system-specifications/srs.md): Product scope, actors, `FR-01`–`FR-14`, `BR-01`–`BR-12` (including Lab 7 rules), and `NFR-01`–`NFR-05`.
+- [**Feature Catalog**](./docs/system-specifications/features.md): Baseline features `F-01` through `F-14` mapped across Sprint 1–3 (`F-01`–`F-11` implemented; `F-12`–`F-14` planned for 13 Dec).
+- [**Requirements Traceability Matrix**](./docs/system-specifications/traceability.md): End-to-end traceability (`v1.4.0`) mapping requirements to actual test files and results across 13 server test suites (`122` tests) and 12 client smoke tests, with explicit planned gaps.
+- [**System-Level Design Specification (SDS)**](./docs/system-specifications/system-sds.md): Decoupled architecture, ERD, database constraints, `users` → `rooms` pessimistic locking strategy, and API/RBAC conventions (`v1.4.0`).
+- [**Three-Sprint Development Plan**](./docs/sprints/plan.md): 3-sprint roadmap and milestone plan.
+- [**Sprint Engineering Contracts**](./docs/sprints/sprint-1/contracts.md): [Sprint 1](./docs/sprints/sprint-1/contracts.md), [Sprint 2](./docs/sprints/sprint-2/contracts.md), [Sprint 3](./docs/sprints/sprint-3/contracts.md), and [Sprint 3 Remaining Work](./docs/sprints/sprint-3/remaining-work.md).
 - [**Team & Agent Working Rules**](./AGENTS.md): Hardware memory guards (M1 8GB RAM), Git protocols, TDD rules, and UI layout conventions.
-- [**AI Usage & Governance Logs**](./docs/ai-use.md): Representative prompt disclosure and engineering reflection across sprints and labs.
+- [**AI Usage & Governance Logs**](./docs/ai-use.md): Representative prompt disclosures across Sprints 1–3 and Labs 5–7.
 
 ---
 
@@ -69,12 +67,17 @@ createdb singslot_dev
 
 ### 4. Configure Environment Variables
 ```bash
+# For local Node.js development (server/)
 cp server/.env.example server/.env
 # 1. Verify DATABASE_URL in server/.env matches your PostgreSQL username and password.
 # 2. Set JWT_SECRET in server/.env with a unique random secret (e.g., `openssl rand -base64 32`).
 #    Note: The server enforces fail-fast validation and will abort startup if JWT_SECRET is missing or blank.
 # 3. Set STAFF_PASSWORD and CUSTOMER_PASSWORD in server/.env for local database seeding
 #    (in production on Cloud Run, these are injected exclusively into the singslot-migrate job via GCP Secret Manager).
+
+# For Docker Compose (repository root)
+cp .env.example .env
+# Populate POSTGRES_USER, POSTGRES_PASSWORD, JWT_SECRET, STAFF_PASSWORD, and CUSTOMER_PASSWORD in root .env before running `docker compose up`.
 ```
 
 ### 5. Run Database Migrations & Idempotent Seed

@@ -190,6 +190,13 @@ Across 23 completed issues, 27 merged PRs, and 40 recent CI/CD runs (97.5% pass 
 | **6. Documentation & Contracts** | Specs, contracts, traceability, STS & peer review logs current | **PASS** | `srs.md`, `features.md`, `system-sds.md`, `traceability.md`, `contracts.md`, `tests.md`, `change-impact.md`, `reviewer.md` updated to `v1.3.0+` |
 | **7. Post-Deployment Live Verification** | Live Cloud Run checks pass on changed + preserved behaviors | **PASS** | `EVD-PD-01`–`EVD-PD-12` all PASS on `singslot-00007-vd5` (`post-deploy-checks.md`) |
 
+- **Manual Post-Deployment Verification:** `12/12` checks passed (`EVD-PD-01`–`EVD-PD-12`), `0` failed, `0` skipped. This includes changed booking/pricing rules (`BR-01`, `BR-04`, `BR-11`, `BR-12`), preserved Sprint 1 RBAC/ownership (`BR-07`, `BR-08`), and Staff Master Schedule verification.
+- **Defect Status:** `0` open defects.
+  - **P0 (Critical):** `1` resolved (`DEF-SS-01`)
+  - **P1 (High):** `2` resolved (`DEF-SS-02`, `DEF-SS-03`)
+  - **P2 (Medium):** `5/5` peer-review findings resolved pre-merge (PR #50 & PR #52)
+  - Deferred enhancements are tracked separately as Technical Debt (`TD-01`–`TD-03` below).
+
 ---
 
 ### D.2 Technical Debt Register (Tracked Separately from Defects)

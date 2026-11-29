@@ -9,7 +9,7 @@
 
 ## 🎤 About SingSlot
 
-SingSlot is a full-stack web reservation platform tailored for a single-venue private karaoke establishment. It features categorized room capacity tiers (Small, Medium, Large) operating daily between **10:00 and 24:00 ICT (UTC+7)** partitioned into **14 discrete 1-hour slots (indexed 0 to 13)**. The system provides seamless online bookings for customers and operational schedule management for staff over a unified PostgreSQL database with zero-conflict concurrency guarantees.
+SingSlot is a full-stack web reservation platform tailored for a single-venue private karaoke establishment. It features categorized room capacity tiers (Small ฿200/hr, Medium ฿350/hr, Large ฿500/hr) operating daily between **10:00 and 24:00 ICT (UTC+7)** partitioned into **14 discrete 1-hour slots (indexed 0 to 13)**. The system provides online bookings with operational guards (60-minute cutoff, Peak-Hour 3-hour cap, 6-hour daily customer quota, server-authoritative pricing), walk-in cashier bookings, cancellations/rescheduling, room maintenance blocks, and staff master schedule search over a unified PostgreSQL database with zero-conflict concurrency guarantees.
 
 ---
 
@@ -69,9 +69,11 @@ createdb singslot_dev
 ```bash
 # For local Node.js development (server/)
 cp server/.env.example server/.env
-# 1. Verify DATABASE_URL in server/.env matches your PostgreSQL username and password
-# 2. Configure JWT_SECRET in server/.env with a unique random secret (e.g., generate via `openssl rand -base64 32`).
+# 1. Verify DATABASE_URL in server/.env matches your PostgreSQL username and password.
+# 2. Set JWT_SECRET in server/.env with a unique random secret (e.g., `openssl rand -base64 32`).
 #    Note: The server enforces fail-fast validation and will abort startup if JWT_SECRET is missing or blank.
+# 3. Set STAFF_PASSWORD and CUSTOMER_PASSWORD in server/.env for local database seeding
+#    (in production on Cloud Run, these are injected exclusively into the singslot-migrate job via GCP Secret Manager).
 
 # For Docker Compose (repository root)
 cp .env.example .env
@@ -80,10 +82,10 @@ cp .env.example .env
 
 ### 5. Run Database Migrations & Idempotent Seed
 ```bash
-# Execute committed initial migration from clean database
+# Execute all committed Prisma migrations (including Lab 7 pricing & totalPrice backfill)
 npm run prisma:migrate
 
-# Idempotently seed 3 demo accounts and 9 karaoke rooms
+# Idempotently seed 3 demo accounts and 9 karaoke rooms (with hourlyRate tiers)
 npm run prisma:seed
 ```
 
@@ -101,7 +103,10 @@ npm run dev:client
 # Typecheck across both client and server
 npm run typecheck
 
-# Run test suites serially (Single-worker, M1 8GB RAM safe)
+# Build production bundles for client and server
+npm run build
+
+# Run test suites serially (Single-worker, M1 8GB RAM safe: 118 server + 12 client tests)
 npm test
 ```
-*(Note: Issue #1 verifies server API health envelopes, schema DDL contracts, and client layout structural smoke tests in an unauthenticated baseline shell. Full database execution evidence is documented in PR #1, and interactive authentication/booking tests begin in Issue #2 and #3).*
+*(Optional production container verification: `docker compose up --build` is available for Lab 5+ container checks; avoid running Docker concurrently with local dev on 8GB RAM machines per `AGENTS.md`.)*

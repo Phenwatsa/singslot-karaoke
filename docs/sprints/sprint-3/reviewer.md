@@ -17,11 +17,12 @@
 
 ---
 
-## 2. Summary of Deliverable 2 Issue 3 Pull Request
+## 2. Summary of Sprint 3 Pull Requests
 
-|     Issue      | Title / Scope                                                                                                 | Primary Owner |   Reviewer   | Branch Name                   | PR Target                                                                            |    Status    |      Verdict       |
-| :------------: | :------------------------------------------------------------------------------------------------------------ | :-----------: | :----------: | :---------------------------- | :----------------------------------------------------------------------------------- | :----------: | :----------------: |
-| **D2 Issue 3** | `[D2 - Issue 3] Implement Sprint 3 Self-Registration (F-11), Update Traceability Docs & Deploy GCP Candidate` | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-and-d2-release` | `sprint-1-staging` (followed by Release PR $\rightarrow$ `main` target `v0.3.0-rc1`) | **Approved** | **Ready to Merge** |
+|       Issue        | Title / Scope                                                                                                 | Primary Owner |   Reviewer   | Branch Name                   | PR Target                                                                            |    Status    |      Verdict       |
+| :----------------: | :------------------------------------------------------------------------------------------------------------ | :-----------: | :----------: | :---------------------------- | :----------------------------------------------------------------------------------- | :----------: | :----------------: |
+| **D2 Issue 3** (#44) | `[D2 - Issue 3] Implement Sprint 3 Self-Registration (F-11), Update Traceability Docs & Deploy GCP Candidate` | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-and-d2-release` | [PR #54](https://github.com/Phenwatsa/singslot-karaoke/pull/54) (`sprint-1-staging`) $\rightarrow$ [PR #57](https://github.com/Phenwatsa/singslot-karaoke/pull/57) (`main`, `v0.3.0-rc1`) |  **Merged**  | **Approved (`64c0106`)** |
+| **Final Issue 1** (#58) | `[Final - Issue 1] Implement Room Management CRUD (F-12)`                                                | `@Phenwatsa`  | `@lephirada` | `feat/sprint3-room-crud`      | [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`064e8fb`)** |
 
 ---
 
@@ -50,3 +51,56 @@
   > Thank you `@Phenwatsa` for the thorough review and approval! I have recorded this peer review approval in `docs/sprints/sprint-3/reviewer.md`. Merging into `sprint-1-staging` now, followed by the Release PR into `main` for Cloud Run deployment, post-deployment verification, and `v0.3.0-rc1` tagging.
 
 - **Outcome:** Feature PR approved by `@Phenwatsa` on `2026-11-27` and cleared for merge into `sprint-1-staging` (followed by Release PR `sprint-1-staging` $\rightarrow$ `main` for Cloud Run deployment and `v0.3.0-rc1` tagging).
+
+
+---
+
+### 📌 Final — Issue 1 (#58): Sprint 3 `F-12` Room Management CRUD & Staff UI
+
+- **GitHub Issue:** [Issue #58](https://github.com/Phenwatsa/singslot-karaoke/issues/58)
+- **PR Link:** [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63)
+- **Branch:** `feat/sprint3-room-crud`
+- **Primary Owner:** `@Phenwatsa`
+- **Reviewer:** `@lephirada`
+- **PR Target:** `sprint-1-staging`
+- **TDD Commit Trail:** RED `7d59119` (`TEST-13` failing 4/4) $\rightarrow$ GREEN `521c017` (`F-12` backend CRUD + Staff UI) $\rightarrow$ Review Fix `064e8fb` (Contract 11 `PATCH` `type` removal + `TEST-13` assertions)
+- **Review Date:** `2026-12-04`
+- **Status:** **Approved**
+- **Verdict:** **Ready to Merge**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@lephirada`) — Initial Review: Requested Changes (Commit `521c017`):**
+
+  > **PATCH scope exceeds Contract 11**
+  > The current implementation allows updating `type` through `PATCH /api/rooms/:id`, and the Edit Room modal also exposes this field.
+  > However, Contract 11 §2.2 explicitly limits `PATCH` updates to `capacity`, `hourlyRate`, `description`, and `isActive`.
+  > Please remove `type` from the `PATCH` controller and Edit Room UI to keep the implementation aligned with the agreed contract. Room `type` should remain configurable during room creation only.
+
+- **Developer Response (`@Phenwatsa`) — Revision (`064e8fb`):**
+
+  > Resolved the Contract 11 feedback:
+  > - Removed `type` from `PATCH /api/rooms/:id` (`server/src/controllers/room.controller.ts`) so updates are strictly limited to `capacity`, `hourlyRate`, `description`, and `isActive`.
+  > - Disabled the `Tier` selector in Edit Room mode and omitted `type` from the `PATCH` payload (`client/src/components/staff/StaffRoomManagementPanel.tsx`).
+  > - Updated `TEST-13` (`server/tests/sprint3-rooms.test.ts`) to assert that `PATCH` with `{ type }` returns `400 INVALID_INPUT` and that booking a deactivated room returns `404 ROOM_NOT_FOUND`.
+  > - Re-ran builds and full regression (`126/126` server + `12/12` client passing under `--runInBand`). Ready for re-review!
+
+- **Reviewer (`@lephirada`) — Final Approval (`2026-12-04`, Commit `064e8fb`):**
+
+  > Approved.
+  > I have reviewed PR #63 against Issue #58 and Sprint 3 Contract 11 (§2.2).
+  > Staff-only room creation, update, and soft-deactivation are implemented.
+  > Authentication and role-based access control are covered by automated tests.
+  > Duplicate room numbers and invalid inputs return the expected errors.
+  > Soft-deactivation preserves historical bookings and excludes inactive rooms from new availability and bookings.
+  > The Staff Room Management UI is integrated into the shared AppLayout and GlassCard.
+  > TDD RED → GREEN commit evidence is present.
+  > CI & Docker Build passed on the latest commit.
+  > No blocking issues remain. Approved for merge into sprint-1-staging.
+  - **Status:** **Approved**
+
+- **Developer Response (`@Phenwatsa`):**
+
+  > Thank you `@lephirada` for catching the Contract 11 `PATCH` scope mismatch and approving after verification! Recorded the full peer review discussion and approval in `docs/sprints/sprint-3/reviewer.md`. Ready to merge PR #63 into `sprint-1-staging`.
+
+- **Outcome:** PR #63 approved by `@lephirada` on `2026-12-04` (`064e8fb`) and cleared for merge into `sprint-1-staging`.

@@ -101,7 +101,7 @@ export const App: React.FC = () => {
     };
 
     loadRooms();
-  }, []);
+  }, [availabilityRefreshTrigger]);
 
   // Fetch Server-Calculated Availability when selectedDate changes (F-03, AC-03)
   // Protected with AbortController, immediate stale data purge, and empty/error state handling

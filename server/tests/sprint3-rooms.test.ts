@@ -199,6 +199,14 @@ describe('Sprint 3 Slice F-12: Room Management CRUD (TEST-13, AC-13, FR-13, BR-0
     expect(invalidPatch.status).toBe(400);
     expect(invalidPatch.body.error.code).toBe('INVALID_INPUT');
 
+    // Contract 11 §2.2: PATCH does not allow updating room type
+    const typeOnlyPatch = await request(app)
+      .patch(`/api/rooms/${roomId}`)
+      .set('Authorization', `Bearer ${staffToken}`)
+      .send({ type: 'LARGE' });
+    expect(typeOnlyPatch.status).toBe(400);
+    expect(typeOnlyPatch.body.error.code).toBe('INVALID_INPUT');
+
     const missingPatch = await request(app)
       .patch('/api/rooms/00000000-0000-0000-0000-000000000000')
       .set('Authorization', `Bearer ${staffToken}`)
@@ -263,7 +271,7 @@ describe('Sprint 3 Slice F-12: Room Management CRUD (TEST-13, AC-13, FR-13, BR-0
     const allRoomIds = staffCatalogRes.body.rooms.map((r: { id: string }) => r.id);
     expect(allRoomIds).toContain(roomId);
 
-    // New booking on deactivated room is rejected
+    // New booking on deactivated room is rejected with 404 ROOM_NOT_FOUND
     const blockedBookingRes = await request(app)
       .post('/api/bookings/online')
       .set('Authorization', `Bearer ${customerToken}`)
@@ -274,8 +282,9 @@ describe('Sprint 3 Slice F-12: Room Management CRUD (TEST-13, AC-13, FR-13, BR-0
         durationHours: 1,
         partySize: 2
       });
-    expect([400, 404]).toContain(blockedBookingRes.status);
+    expect(blockedBookingRes.status).toBe(404);
     expect(blockedBookingRes.body.success).toBe(false);
+    expect(blockedBookingRes.body.error.code).toBe('ROOM_NOT_FOUND');
 
     // Non-existent room on DELETE -> 404 NOT_FOUND
     const missingDelete = await request(app)

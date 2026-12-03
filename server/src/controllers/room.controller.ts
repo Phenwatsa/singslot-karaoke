@@ -210,13 +210,13 @@ export const createRoom = async (req: Request, res: Response, next: NextFunction
 
 /**
  * PATCH /api/rooms/:id (STAFF only)
- * Updates capacity, hourlyRate, description, type, or isActive for an existing room.
- * Conforms to F-12, FR-13, BR-08, BR-12, AC-13, and TEST-13.
+ * Updates capacity, hourlyRate, description, or isActive for an existing room.
+ * Conforms strictly to Contract 11 (§2.2), F-12, FR-13, BR-08, BR-12, AC-13, and TEST-13.
  */
 export const updateRoom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const id = String(req.params.id);
-    const { capacity, hourlyRate, description, isActive, type } = req.body ?? {};
+    const { capacity, hourlyRate, description, isActive } = req.body ?? {};
 
     const updateData: Prisma.RoomUpdateInput = {};
 
@@ -277,26 +277,12 @@ export const updateRoom = async (req: Request, res: Response, next: NextFunction
       updateData.isActive = isActive;
     }
 
-    if (type !== undefined) {
-      if (typeof type !== 'string' || !VALID_ROOM_TYPES.has(type)) {
-        res.status(400).json({
-          success: false,
-          error: {
-            code: 'INVALID_INPUT',
-            message: 'type must be one of SMALL, MEDIUM, or LARGE.'
-          }
-        });
-        return;
-      }
-      updateData.type = type as RoomType;
-    }
-
     if (Object.keys(updateData).length === 0) {
       res.status(400).json({
         success: false,
         error: {
           code: 'INVALID_INPUT',
-          message: 'At least one valid field (capacity, hourlyRate, description, type, isActive) is required.'
+          message: 'At least one valid field (capacity, hourlyRate, description, isActive) is required.'
         }
       });
       return;

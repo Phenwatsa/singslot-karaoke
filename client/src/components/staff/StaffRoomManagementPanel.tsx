@@ -137,7 +137,6 @@ export const StaffRoomManagementPanel: React.FC<StaffRoomManagementPanelProps> =
       const method = editingRoom ? 'PATCH' : 'POST';
       const payload = editingRoom
         ? {
-            type: roomType,
             capacity: parsedCapacity,
             hourlyRate: parsedRate,
             description: description.trim() || null
@@ -448,7 +447,8 @@ export const StaffRoomManagementPanel: React.FC<StaffRoomManagementPanelProps> =
                   <select
                     value={roomType}
                     onChange={(e) => handleTypeChange(e.target.value as RoomType)}
-                    className="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-purple-400 focus:outline-none"
+                    disabled={Boolean(editingRoom)}
+                    className="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-purple-400 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500"
                   >
                     <option value="SMALL">SMALL</option>
                     <option value="MEDIUM">MEDIUM</option>

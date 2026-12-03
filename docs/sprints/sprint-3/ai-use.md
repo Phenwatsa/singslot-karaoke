@@ -13,3 +13,14 @@
   * Added Sign In / Register mode toggle in `client/src/components/auth/LoginModal.tsx`.
   * Added `server/tests/sprint3-register.test.ts` (`TEST-12`, 4 test cases).
   * Updated `srs.md`, `features.md`, `traceability.md` (`v1.4.0`), and created `docs/sprints/sprint-3/remaining-work.md`.
+
+
+## Session 2 — `[Final - Issue 1]` F-12 Room Management CRUD (`feat/sprint3-room-crud`, Issue #58)
+* **Date:** 2026-12-03 – 2026-12-04
+* **Prompt Intent:** Break down remaining Final Project Delivery work into balanced 50/50 GitHub Issues (`#58`–`#62`) and implement `F-12` Room Management CRUD (`FR-13`, `BR-08`, `BR-12`, `AC-13`, `TEST-13`) strictly following Contract 11 (`docs/sprints/sprint-3/contracts.md` §2.2) with TDD RED → GREEN evidence.
+* **Tools Used:** Antigravity AI (`read_file`, `write_file`, `edit_file`, `run_command`)
+* **Concrete Outcome:**
+  * Authored failing TDD RED test suite `server/tests/sprint3-rooms.test.ts` (`TEST-13`, 4 test cases covering `401`/`403` RBAC, `POST`/`PATCH`/`DELETE /api/rooms`, duplicate `409 ROOM_ALREADY_EXISTS`, `400 INVALID_INPUT`, `404 NOT_FOUND`, soft-deactivation `isActive = false`, historical booking preservation, availability exclusion, and `?includeInactive=true` for Staff).
+  * Implemented `createRoom`, `updateRoom`, `deactivateRoom`, and Staff-guarded `?includeInactive=true` in `server/src/controllers/room.controller.ts` and wired `verifyToken, requireStaff` routes in `server/src/routes/room.routes.ts`.
+  * Built `client/src/components/staff/StaffRoomManagementPanel.tsx` inside `<GlassCard>` with room fleet table, Create/Edit modal, and Soft-Deactivate/Re-activate controls; wired into `StaffMasterScheduleView.tsx` and synced catalog refresh in `App.tsx`.
+  * Verified `tsc` server build, `tsc -b && vite build` client build, `12/12` client tests, and `126/126` server tests (`14/14` suites) passing under `--runInBand`.

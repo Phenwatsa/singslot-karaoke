@@ -23,6 +23,7 @@
 | :----------------: | :------------------------------------------------------------------------------------------------------------ | :-----------: | :----------: | :---------------------------- | :----------------------------------------------------------------------------------- | :----------: | :----------------: |
 | **D2 Issue 3** (#44) | `[D2 - Issue 3] Implement Sprint 3 Self-Registration (F-11), Update Traceability Docs & Deploy GCP Candidate` | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-and-d2-release` | [PR #54](https://github.com/Phenwatsa/singslot-karaoke/pull/54) (`sprint-1-staging`) $\rightarrow$ [PR #57](https://github.com/Phenwatsa/singslot-karaoke/pull/57) (`main`, `v0.3.0-rc1`) |  **Merged**  | **Approved (`64c0106`)** |
 | **Final Issue 1** (#58) | `[Final - Issue 1] Implement Room Management CRUD (F-12)`                                                | `@Phenwatsa`  | `@lephirada` | `feat/sprint3-room-crud`      | [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`064e8fb`)** |
+| **Final Issue 2** (#59) | `[Final - Issue 2] Implement Occupancy & Summary Reports (F-13)`                                          | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-occupancy-reports` | [PR #64](https://github.com/Phenwatsa/singslot-karaoke/pull/64) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`c79a9ee`)** |
 
 ---
 
@@ -104,3 +105,36 @@
   > Thank you `@lephirada` for catching the Contract 11 `PATCH` scope mismatch and approving after verification! Recorded the full peer review discussion and approval in `docs/sprints/sprint-3/reviewer.md`. Ready to merge PR #63 into `sprint-1-staging`.
 
 - **Outcome:** PR #63 approved by `@lephirada` on `2026-12-04` (`064e8fb`) and cleared for merge into `sprint-1-staging`.
+
+
+---
+
+### 📌 Final — Issue 2 (#59): Sprint 3 `F-13` Occupancy & Summary Reports & Staff Analytics UI
+
+- **GitHub Issue:** [Issue #59](https://github.com/Phenwatsa/singslot-karaoke/issues/59)
+- **PR Link:** [PR #64](https://github.com/Phenwatsa/singslot-karaoke/pull/64)
+- **Branch:** `feat/sprint3-occupancy-reports`
+- **Primary Owner:** `@lephirada`
+- **Reviewer:** `@Phenwatsa`
+- **PR Target:** `sprint-1-staging`
+- **TDD Commit Trail:** RED `d33a571` (`TEST-14` failing 4/4) $\rightarrow$ GREEN `c79a9ee` (`F-13` backend reports API + Staff Analytics UI)
+- **Review Date:** `2026-12-04`
+- **Status:** **Approved**
+- **Verdict:** **Ready to Merge**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@Phenwatsa`) — Approval (`2026-12-04`, Commit `c79a9ee`):**
+
+  > **Approved**
+  > I reviewed PR [#64](https://github.com/Phenwatsa/singslot-karaoke/pull/64) against Sprint 3 Contract 12 (§2.3) and TEST-14.
+  > The STAFF-only reporting endpoint correctly validates date ranges and aggregates CONFIRMED bookings, excluding CANCELLED bookings. The summary calculations, channel breakdown, peak-slot distribution, and per-room metrics are covered by the specified numeric fixture.
+  > The Staff Analytics UI is integrated with the existing Staff view and uses the shared GlassCard component.
+  > TDD RED → GREEN commit evidence is present, and the latest CI run passed, including TypeScript checks, automated tests, builds, and the production Docker build.
+  > No blocking issues remain. Approved for merge into sprint-1-staging.
+
+- **Developer Response (`@lephirada`):**
+
+  > Thank you `@Phenwatsa` for reviewing and approving PR #64! I have recorded this peer review approval in `docs/sprints/sprint-3/reviewer.md`. Merging into `sprint-1-staging` now.
+
+- **Outcome:** PR #64 approved by `@Phenwatsa` on `2026-12-04` (`c79a9ee`) and cleared for merge into `sprint-1-staging`.

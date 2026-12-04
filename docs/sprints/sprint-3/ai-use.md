@@ -24,3 +24,14 @@
   * Implemented `createRoom`, `updateRoom`, `deactivateRoom`, and Staff-guarded `?includeInactive=true` in `server/src/controllers/room.controller.ts` and wired `verifyToken, requireStaff` routes in `server/src/routes/room.routes.ts`.
   * Built `client/src/components/staff/StaffRoomManagementPanel.tsx` inside `<GlassCard>` with room fleet table, Create/Edit modal, and Soft-Deactivate/Re-activate controls; wired into `StaffMasterScheduleView.tsx` and synced catalog refresh in `App.tsx`.
   * Verified `tsc` server build, `tsc -b && vite build` client build, `12/12` client tests, and `126/126` server tests (`14/14` suites) passing under `--runInBand`.
+
+
+## Session 3 — `[Final - Issue 2]` F-13 Occupancy & Summary Reports (`feat/sprint3-occupancy-reports`, Issue #59)
+* **Date:** 2026-12-04
+* **Prompt Intent:** Implement `F-13` Occupancy & Summary Reports (`FR-14`, `BR-08`, `BR-12`, `NFR-02`, `AC-14`, `TEST-14`) strictly following Contract 12 (`docs/sprints/sprint-3/contracts.md` §2.3 & §4) with TDD RED → GREEN verification, Staff Analytics UI inside `<AppLayout>`/`<GlassCard>`, and zero regressions.
+* **Tools Used:** Antigravity AI (`read_file`, `write_file`, `edit_file`, `run_command`)
+* **Concrete Outcome:**
+  * Authored failing TDD RED test suite `server/tests/sprint3-reports.test.ts` (`TEST-14`, 4 test cases: `401`/`403` RBAC, `400 INVALID_INPUT` for missing/malformed/non-calendar/inverted date ranges, exact numeric fixture assertions excluding `CANCELLED` bookings, and zeroed empty-range handling). Observed 4/4 RED failures (`404`) before implementation.
+  * Implemented `getSummaryReport` in `server/src/controllers/report.controller.ts` and wired `GET /api/reports/summary` (`verifyToken`, `requireStaff`) in `server/src/routes/report.routes.ts` and `server/src/app.ts`.
+  * Built `client/src/components/staff/StaffAnalyticsPanel.tsx` inside `<GlassCard>` with date-range inputs, KPI summary cards, channel breakdown (`ONLINE` vs `WALK_IN`), peak-hour distribution (`0..13`), and per-room occupancy table; integrated as the `Analytics & Reports` tab in `client/src/components/staff/StaffMasterScheduleView.tsx`.
+  * Verified `tsc` server build, `tsc -b && vite build` client build, and `130/130` server tests (`15/15` suites) passing under `--runInBand`.

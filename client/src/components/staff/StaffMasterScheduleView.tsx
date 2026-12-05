@@ -15,7 +15,8 @@ import {
   Phone,
   ChevronDown,
   Calendar,
-  DoorOpen
+  DoorOpen,
+  BarChart3
 } from 'lucide-react';
 import { GlassCard } from '../layout/GlassCard';
 import { PageHeader } from '../layout/PageHeader';
@@ -23,6 +24,7 @@ import { DatePicker } from '../common/DatePicker';
 import { StaffWalkInPanel } from './StaffWalkInPanel';
 import { StaffRoomBlockPanel } from './StaffRoomBlockPanel';
 import { StaffRoomManagementPanel } from './StaffRoomManagementPanel';
+import { StaffAnalyticsPanel } from './StaffAnalyticsPanel';
 import { Room } from '../../types/room';
 import { getBangkokTodayString } from '../../utils/date';
 
@@ -89,7 +91,7 @@ export const StaffMasterScheduleView: React.FC<StaffMasterScheduleViewProps> = (
   onDataChanged,
   externalRefreshTrigger = 0
 }) => {
-  const [staffTab, setStaffTab] = useState<'schedule' | 'walk-in' | 'blocks' | 'rooms'>('schedule');
+  const [staffTab, setStaffTab] = useState<'schedule' | 'walk-in' | 'blocks' | 'rooms' | 'reports'>('schedule');
   const [bookings, setBookings] = useState<MasterBooking[]>([]);
   const [roomBlocks, setRoomBlocks] = useState<
     Array<{ id: string; roomNumber: string; slotIndex: number; reason?: string | null }>
@@ -414,6 +416,18 @@ export const StaffMasterScheduleView: React.FC<StaffMasterScheduleViewProps> = (
           <DoorOpen className="h-3.5 w-3.5" />
           <span>Room Management</span>
         </button>
+        <button
+          type="button"
+          onClick={() => setStaffTab('reports')}
+          className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+            staffTab === 'reports'
+              ? 'bg-gradient-to-r from-pink-300 via-purple-300 to-sky-300 text-purple-950 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <BarChart3 className="h-3.5 w-3.5" />
+          <span>Analytics &amp; Reports</span>
+        </button>
       </div>
 
       {/* F-07 Walk-in Counter Tab */}
@@ -454,6 +468,9 @@ export const StaffMasterScheduleView: React.FC<StaffMasterScheduleViewProps> = (
           }}
         />
       )}
+
+      {/* F-13 Occupancy & Summary Reports Tab */}
+      {staffTab === 'reports' && <StaffAnalyticsPanel token={token} />}
 
       {/* F-06 & F-10 Master Schedule & Multi-Criteria Search Tab */}
       {staffTab === 'schedule' && (

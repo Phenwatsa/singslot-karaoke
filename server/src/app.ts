@@ -9,6 +9,7 @@ import { bookingRouter } from './routes/booking.routes';
 import { roomRouter } from './routes/room.routes';
 import { availabilityRouter } from './routes/availability.routes';
 import { roomBlockRouter } from './routes/roomBlock.routes';
+import { reportRouter } from './routes/report.routes';
 
 dotenv.config();
 
@@ -91,6 +92,7 @@ app.use('/api/bookings', bookingRouter);
 app.use('/api/rooms', roomRouter);
 app.use('/api/availability', availabilityRouter);
 app.use('/api/room-blocks', roomBlockRouter);
+app.use('/api/reports', reportRouter);
 
 // Unmatched API 404 handler (strictly catches /api and /api/* so they NEVER fall through to HTML)
 app.all(['/api', '/api/*'], (_req: Request, res: Response) => {

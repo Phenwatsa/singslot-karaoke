@@ -81,6 +81,30 @@ describe('Sprint 3 Slice F-14: CORS Hardening & Configuration Hygiene (TEST-14-P
     expect(res.headers['access-control-allow-origin']).toBeUndefined();
   });
 
+  it('TEST-14-POLISH: permits explicit same-origin requests matching request host & protocol while rejecting mismatched origins', async () => {
+    process.env.CORS_ORIGIN = 'https://other-allowed.singslot.example';
+
+    const sameOriginRes = await request(app)
+      .get('/api/health')
+      .set('Host', 'singslot-demo.a.run.app')
+      .set('X-Forwarded-Proto', 'https')
+      .set('Origin', 'https://singslot-demo.a.run.app');
+
+    expect(sameOriginRes.status).toBe(200);
+    expect(sameOriginRes.headers['access-control-allow-origin']).toBe('https://singslot-demo.a.run.app');
+    expect(sameOriginRes.headers['access-control-allow-origin']).not.toBe('*');
+
+    const crossOriginRes = await request(app)
+      .get('/api/health')
+      .set('Host', 'singslot-demo.a.run.app')
+      .set('X-Forwarded-Proto', 'https')
+      .set('Origin', 'https://spoofed-origin.example');
+
+    expect(crossOriginRes.status).toBe(403);
+    expect(crossOriginRes.body.error.code).toBe('CORS_ORIGIN_NOT_ALLOWED');
+    expect(crossOriginRes.headers['access-control-allow-origin']).toBeUndefined();
+  });
+
   it('TEST-14-POLISH: documents CORS_ORIGIN in root .env.example, server/.env.example, and docker-compose.yml', () => {
     const repoRoot = path.resolve(__dirname, '../..');
     const rootEnv = fs.readFileSync(path.join(repoRoot, '.env.example'), 'utf8');

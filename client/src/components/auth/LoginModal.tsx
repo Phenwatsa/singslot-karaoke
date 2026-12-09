@@ -1,27 +1,42 @@
 import React, { useState, useEffect } from 'react';
 import { GlassCard } from '../layout/GlassCard';
-import { Lock, Mail, ShieldAlert, Sparkles, X, Loader2, CheckCircle2, User as UserIcon, Phone, UserPlus } from 'lucide-react';
+import { Lock, Mail, ShieldAlert, Sparkles, X, Loader2, CheckCircle2, User as UserIcon, Phone, UserPlus, Eye, EyeOff } from 'lucide-react';
 import { User, AuthResponse } from '../../types/auth';
 
 interface LoginModalProps {
   isOpen: boolean;
+  initialMode?: 'login' | 'register';
   onClose: () => void;
   onLoginSuccess: (user: User, token: string) => void;
 }
 
 export const LoginModal: React.FC<LoginModalProps> = ({
   isOpen,
+  initialMode = 'login',
   onClose,
   onLoginSuccess
 }) => {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  // Reset form state and sync active mode whenever modal opens or closes
+  useEffect(() => {
+    setMode(initialMode);
+    setEmail('');
+    setPassword('');
+    setShowPassword(false);
+    setFullName('');
+    setPhone('');
+    setErrorMessage(null);
+    setSuccessMessage(null);
+  }, [isOpen, initialMode]);
 
   useEffect(() => {
     if (isOpen) {
@@ -176,6 +191,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               type="button"
               onClick={() => {
                 setMode('login');
+                setShowPassword(false);
                 setErrorMessage(null);
               }}
               className={`rounded-lg py-1.5 text-xs font-bold transition-all cursor-pointer ${
@@ -190,6 +206,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               type="button"
               onClick={() => {
                 setMode('register');
+                setShowPassword(false);
                 setErrorMessage(null);
                 setSuccessMessage(null);
               }}
@@ -311,13 +328,22 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               <div className="relative">
                 <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 transition-colors shadow-xs"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-10 py-2 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500 transition-colors shadow-xs"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-2 rounded-md p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+                >
+                  {showPassword ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 

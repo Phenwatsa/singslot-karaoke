@@ -28,7 +28,7 @@ import {
   Sparkles
 } from 'lucide-react';
 
-type NavRoute = 'booking' | 'my-bookings' | 'staff-schedule' | 'login';
+type NavRoute = 'booking' | 'my-bookings' | 'staff-schedule' | 'login' | 'register';
 
 export const App: React.FC = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -37,6 +37,7 @@ export const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [selectedDate, setSelectedDate] = useState<string>(getBangkokTodayString());
 
   // Room catalog & availability state
@@ -162,14 +163,19 @@ export const App: React.FC = () => {
   }, [selectedDate, availabilityRefreshTrigger]);
 
   const handleNavigate = (route: NavRoute) => {
-    setActiveNav(route);
     switch (route) {
       case 'login':
+        setAuthModalMode('login');
+        setIsLoginOpen(true);
+        break;
+      case 'register':
+        setAuthModalMode('register');
         setIsLoginOpen(true);
         break;
       case 'booking':
       case 'my-bookings':
       case 'staff-schedule':
+        setActiveNav(route);
         setNotice(null);
         break;
       default:
@@ -215,6 +221,7 @@ export const App: React.FC = () => {
     setShowSplash(false);
     // Type A: If user is unauthenticated on initial visit, welcome them with Login Modal
     if (!token && !user) {
+      setAuthModalMode('login');
       setIsLoginOpen(true);
     }
   };
@@ -433,6 +440,7 @@ export const App: React.FC = () => {
     {/* Viewport-Root Modals (Rendered outside layout stacking context to guarantee full screen overlay and no click leaks) */}
     <LoginModal
       isOpen={isLoginOpen}
+      initialMode={authModalMode}
       onClose={handleCloseLogin}
       onLoginSuccess={handleLoginSuccess}
     />
@@ -453,7 +461,10 @@ export const App: React.FC = () => {
         });
         setAvailabilityRefreshTrigger((prev) => prev + 1);
       }}
-      onRequestLogin={() => setIsLoginOpen(true)}
+      onRequestLogin={() => {
+        setAuthModalMode('login');
+        setIsLoginOpen(true);
+      }}
     />
 
     <BookingDetailModal

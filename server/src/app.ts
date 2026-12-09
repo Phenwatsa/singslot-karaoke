@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import { prisma } from './prisma';
+import { corsOptionsDelegate } from './config/cors';
 import { authRouter } from './routes/auth.routes';
 import { bookingRouter } from './routes/booking.routes';
 import { roomRouter } from './routes/room.routes';
@@ -16,7 +17,7 @@ dotenv.config();
 export const app: Application = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors(corsOptionsDelegate));
 app.use(express.json());
 
 // Basic health check route

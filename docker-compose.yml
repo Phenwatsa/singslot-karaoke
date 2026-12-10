@@ -55,6 +55,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
       STAFF_PASSWORD: ${STAFF_PASSWORD:?STAFF_PASSWORD must be set}
       CUSTOMER_PASSWORD: ${CUSTOMER_PASSWORD:?CUSTOMER_PASSWORD must be set}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080,http://localhost:3000,http://localhost:5173}
     ports:
       - "8080:8080"
 

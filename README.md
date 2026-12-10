@@ -74,10 +74,11 @@ cp server/.env.example server/.env
 #    Note: The server enforces fail-fast validation and will abort startup if JWT_SECRET is missing or blank.
 # 3. Set STAFF_PASSWORD and CUSTOMER_PASSWORD in server/.env for local database seeding
 #    (in production on Cloud Run, these are injected exclusively into the singslot-migrate job via GCP Secret Manager).
+# 4. Set CORS_ORIGIN in server/.env (comma-separated allowed origins, e.g., http://localhost:3000,http://localhost:5173,http://localhost:8080; wildcard '*' is rejected).
 
 # For Docker Compose (repository root)
 cp .env.example .env
-# Populate POSTGRES_USER, POSTGRES_PASSWORD, JWT_SECRET, STAFF_PASSWORD, and CUSTOMER_PASSWORD in root .env before running `docker compose up`.
+# Populate POSTGRES_USER, POSTGRES_PASSWORD, JWT_SECRET, STAFF_PASSWORD, CUSTOMER_PASSWORD, and CORS_ORIGIN in root .env before running `docker compose up`.
 ```
 
 ### 5. Run Database Migrations & Idempotent Seed

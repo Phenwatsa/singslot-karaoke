@@ -38,12 +38,12 @@
 
 
 ## Session 3 — `[Final - Issue 3]` F-14 CORS Hardening (`TD-01`) & Final UI Polish (`fix/sprint3-cors-hardening-polish`, Issue #60)
-* **Date:** 2026-12-06 – 2026-12-09
+* **Date:** 2026-12-06 – 2026-12-10
 * **Prompt Intent:** Resolve `DEF-SS-04 (4B)` / `TD-01` by replacing permissive wildcard `app.use(cors())` with an environment-driven `CORS_ORIGIN` / `CORS_ORIGINS` allowlist (`AC-14-POLISH`, `TEST-14-POLISH`), document `CORS_ORIGIN` across `.env.example` / `server/.env.example` / `docker-compose.yml` / `README.md`, and resolve 7 UI polish defects reported via screenshots (`GlassCard` `space-y-*` layout bug, stale `v1.0.1` badge removal, Register vs. Sign In routing, stale auth modal state reset on close, and password visibility eye toggle).
 * **Tools Used:** Antigravity AI (`read_file`, `write_file`, `edit_file`, `run_command`)
 * **Concrete Outcome:**
-  * Authored failing TDD RED suite `server/tests/sprint3-cors-polish.test.ts` (`TEST-14-POLISH`, 5 test cases verifying allowed origin exact match, disallowed `403 CORS_ORIGIN_NOT_ALLOWED`, preflight `OPTIONS` rejection, wildcard `*` refusal, no-Origin same-origin support, and config documentation).
-  * Implemented `server/src/config/cors.ts` (`getAllowedCorsOrigins`, `corsOptions`) and replaced `app.use(cors())` in `server/src/app.ts`; documented `CORS_ORIGIN` in `.env.example`, `server/.env.example`, `docker-compose.yml`, and `README.md`.
+  * Authored failing TDD RED suite `server/tests/sprint3-cors-polish.test.ts` (`TEST-14-POLISH`, extended to 6 test cases covering allowed origin exact match, disallowed `403 CORS_ORIGIN_NOT_ALLOWED`, preflight `OPTIONS` rejection, wildcard `*` refusal, no-Origin probe support, explicit same-origin `Host` + `X-Forwarded-Proto` matching, and config documentation).
+  * Implemented `server/src/config/cors.ts` (`getAllowedCorsOrigins`, `corsOptionsDelegate` with `http://localhost:3000` default and `isSameOriginRequest` check) and replaced `app.use(cors())` in `server/src/app.ts`; documented `CORS_ORIGIN` in `.env.example`, `server/.env.example`, `docker-compose.yml`, and `README.md`.
   * Fixed `client/src/components/layout/GlassCard.tsx` to forward `space-[xy]-*` classes to the inner `relative z-10` content container (fixing cramped spacing and divider overlap across Staff Search, Maintenance Blocks, Walk-in, and My Bookings cards).
   * Removed legacy `v1.0.1 - Cloud Verified` badge from `AppLayout.tsx` navbar/footer, wired `Register` vs `Sign In` routes to `initialMode` in `App.tsx` / `LoginModal.tsx`, reset modal form fields & mode whenever `LoginModal` opens/closes, and added an accessible password visibility (`Eye`/`EyeOff`) toggle.
-  * Verified `tsc` server build, `tsc -b && vite build` client build, `12/12` client tests, and `135/135` server tests (`16/16` suites) passing under `--runInBand` (`147/147` total).
+  * Archived manual UI verification screenshots in `docs/screenshots/sprint-3/` and verified `tsc` server build, `tsc -b && vite build` client build, `12/12` client tests, and `136/136` server tests (`16/16` suites, `TEST-14-POLISH` `6/6`) passing under `--runInBand` (`148/148` total; CI & Docker Build Run #97 / `48366140650`).

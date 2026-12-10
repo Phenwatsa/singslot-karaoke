@@ -22,8 +22,9 @@
 |       Issue        | Title / Scope                                                                                                 | Primary Owner |   Reviewer   | Branch Name                   | PR Target                                                                            |    Status    |      Verdict       |
 | :----------------: | :------------------------------------------------------------------------------------------------------------ | :-----------: | :----------: | :---------------------------- | :----------------------------------------------------------------------------------- | :----------: | :----------------: |
 | **D2 Issue 3** (#44) | `[D2 - Issue 3] Implement Sprint 3 Self-Registration (F-11), Update Traceability Docs & Deploy GCP Candidate` | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-and-d2-release` | [PR #54](https://github.com/Phenwatsa/singslot-karaoke/pull/54) (`sprint-1-staging`) $\rightarrow$ [PR #57](https://github.com/Phenwatsa/singslot-karaoke/pull/57) (`main`, `v0.3.0-rc1`) |  **Merged**  | **Approved (`64c0106`)** |
-| **Final Issue 1** (#58) | `[Final - Issue 1] Implement Room Management CRUD (F-12)`                                                | `@Phenwatsa`  | `@lephirada` | `feat/sprint3-room-crud`      | [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`064e8fb`)** |
-| **Final Issue 2** (#59) | `[Final - Issue 2] Implement Occupancy & Summary Reports (F-13)`                                          | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-occupancy-reports` | [PR #64](https://github.com/Phenwatsa/singslot-karaoke/pull/64) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`c79a9ee`)** |
+| **Final Issue 1** (#58) | `[Final - Issue 1] Implement Room Management CRUD (F-12)`                                                | `@Phenwatsa`  | `@lephirada` | `feat/sprint3-room-crud`      | [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63) (`sprint-1-staging`) |  **Merged**  | **Approved (`064e8fb`)** |
+| **Final Issue 2** (#59) | `[Final - Issue 2] Implement Occupancy & Summary Reports (F-13)`                                          | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-occupancy-reports` | [PR #64](https://github.com/Phenwatsa/singslot-karaoke/pull/64) (`sprint-1-staging`) |  **Merged**  | **Approved (`72acbbd`)** |
+| **Final Issue 3** (#60) | `[Final - Issue 3] CORS Hardening (TD-01) & Final UI Polish (F-14)`                                       | `@Phenwatsa`  | `@lephirada` | `fix/sprint3-cors-hardening-polish` | [PR #65](https://github.com/Phenwatsa/singslot-karaoke/pull/65) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`3791a55`)** |
 
 ---
 
@@ -138,3 +139,45 @@
   > Thank you `@Phenwatsa` for reviewing and approving PR #64! I have recorded this peer review approval in `docs/sprints/sprint-3/reviewer.md`. Merging into `sprint-1-staging` now.
 
 - **Outcome:** PR #64 approved by `@Phenwatsa` on `2026-12-04` (`c79a9ee`) and cleared for merge into `sprint-1-staging`.
+
+
+---
+
+### 📌 Final — Issue 3 (#60): Sprint 3 `F-14` CORS Hardening (`TD-01`) & Final UI Polish
+
+- **GitHub Issue:** [Issue #60](https://github.com/Phenwatsa/singslot-karaoke/issues/60)
+- **PR Link:** [PR #65](https://github.com/Phenwatsa/singslot-karaoke/pull/65)
+- **Branch:** `fix/sprint3-cors-hardening-polish`
+- **Primary Owner:** `@Phenwatsa`
+- **Reviewer:** `@lephirada`
+- **PR Target:** `sprint-1-staging`
+- **TDD Commit Trail:** RED `9926e05` (`TEST-14-POLISH` failing 5/5 against wildcard CORS) $\rightarrow$ GREEN `50532c6` (CORS allowlist `server/src/config/cors.ts`, config docs, and 7 UI polish fixes) $\rightarrow$ Review Fix `1838e94` (explicit same-origin `Origin` header test case) $\rightarrow$ Review Fix `3791a55` (`ai-use.md` `148/148` alignment + 8 UI verification screenshots in `docs/screenshots/sprint-3/`)
+- **Review Date:** `2026-12-10`
+- **Status:** **Approved**
+- **Verdict:** **Ready to Merge**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@lephirada`) — Review Feedback (Commits `50532c6` & `1838e94`):**
+
+  > The CORS allowlist implementation (`CORS_ORIGIN` / `CORS_ORIGINS`, wildcard `*` refusal, `403 CORS_ORIGIN_NOT_ALLOWED`, and same-origin handling), automated tests (`TEST-14-POLISH`), TDD RED → GREEN commit trail, and CI & Docker Build checks are solid. Before final approval:
+  > 1. Add explicit automated test coverage for a same-origin request carrying an `Origin` header matching `Host` + `X-Forwarded-Proto`.
+  > 2. Align `docs/sprints/sprint-3/ai-use.md` with the latest verified test counts (`6/6` `TEST-14-POLISH`, `136/136` server tests, `148/148` total) rather than the earlier `5/135/147` snapshot.
+  > 3. Provide reviewable screenshot evidence for manual UI verification across Customer and Staff views, including `F-11`, `F-12`, and `F-13`.
+
+- **Developer Response (`@Phenwatsa`) — Revisions (`1838e94`, `3791a55`):**
+
+  > Resolved all review items:
+  > - Added the explicit same-origin `Origin` header test case in `server/tests/sprint3-cors-polish.test.ts` (`1838e94`), bringing `TEST-14-POLISH` to `6/6` and the combined suite to `148/148` (`136` server + `12` client, passing under `--runInBand` and CI Run #97 / `48366140650`).
+  > - Updated `docs/sprints/sprint-3/ai-use.md` Session 3 to match the verified `148/148` test run and archived 8 live UI verification screenshots in `docs/screenshots/sprint-3/` (`01_auth_register_modal_f11.png` through `08_staff_analytics_reports_f13.png`) covering Customer, Auth (`F-11`), Staff (`F-12`, `F-13`), and all `F-14` polish fixes (`3791a55`).
+
+- **Reviewer (`@lephirada`) — Final Approval (`2026-12-10`, Commit `3791a55`):**
+
+  > **Approved.** All CORS hardening (`TD-01` / `DEF-SS-04 (4B)`), automated security tests (`TEST-14-POLISH` `6/6`), `ai-use.md` verification counts (`148/148`), archived Customer & Staff UI screenshots (`F-11`, `F-12`, `F-13`, `F-14`), and CI & Docker Build checks are verified and consistent. No blocking issues remain; approved for merge into `sprint-1-staging`.
+  - **Status:** **Approved**
+
+- **Developer Response (`@Phenwatsa`):**
+
+  > Thank you `@lephirada` for the thorough review and approval! Recorded the full peer review trail and approval verdict for PR #65 in `docs/sprints/sprint-3/reviewer.md`. Merging into `sprint-1-staging` now to prepare for Final Release (Issue #61).
+
+- **Outcome:** PR #65 approved by `@lephirada` on `2026-12-10` (`3791a55`) and cleared for merge into `sprint-1-staging`.

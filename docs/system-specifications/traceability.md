@@ -1,8 +1,8 @@
 # Requirements Traceability Matrix
 ## Project: SingSlot — Karaoke Room Reservation & Management System
 **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
-**Document Version:** 1.4.0 (Deliverable 2 Candidate — `feat/sprint3-and-d2-release` Staging Review)  
-**Date:** 27 November 2026  
+**Document Version:** 1.5.0 (Final Integrated Product Release — `v0.3.0-final` / `main` commit `32b75c0`)  
+**Date:** 11 December 2026  
 
 ---
 
@@ -21,9 +21,9 @@
 | **FR-09** | Booking cancellation (`CANCELLED`, slot release, 24h policy) | F-08 | **Sprint 2** | AC-09 | `TEST-09` | `server/tests/sprint2.test.ts` | **PASS** (`v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **FR-10** | Booking rescheduling (24h policy, `totalPrice` recalc, `excludeBookingId`) | F-08 | **Sprint 2** | AC-10 | `TEST-10` | `server/tests/sprint2.test.ts` | **PASS** (`v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **FR-11** | Staff multi-criteria booking search & filter | F-10 | **Sprint 2** | AC-11 | `TEST-11` | `server/tests/sprint2.test.ts` | **PASS** (`v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
-| **FR-12** | Customer online self-registration (`POST /api/auth/register`) | F-11 | **Sprint 3 (D2)** | AC-12 | `TEST-12` | `server/tests/sprint3-register.test.ts` | **PASS** (`feat/sprint3-and-d2-release`; pending `main` release) |
-| **FR-13** | Room Management CRUD for Staff (`POST/PATCH/DELETE /api/rooms`) | F-12 | **Sprint 3 (Final)** | AC-13 | `TEST-13` (Planned) | *Not yet implemented (Planned)* | **PLANNED / UNCOVERED** (Target 13 Dec) |
-| **FR-14** | Room occupancy & utilization summary reports (`GET /api/reports/summary`) | F-13 | **Sprint 3 (Final)** | AC-14 | `TEST-14` (Planned) | *Not yet implemented (Planned)* | **PLANNED / UNCOVERED** (Target 13 Dec) |
+| **FR-12** | Customer online self-registration (`POST /api/auth/register`) | F-11 | **Sprint 3** | AC-12 | `TEST-12` | `server/tests/sprint3-register.test.ts` | **PASS** (`v0.3.0-rc1`, `v0.3.0-final` / `32b75c0`) |
+| **FR-13** | Room Management CRUD for Staff (`POST/PATCH/DELETE /api/rooms`) | F-12 | **Sprint 3** | AC-13 | `TEST-13` | `server/tests/sprint3-rooms.test.ts` | **PASS (TDD)** (`v0.3.0-final` / `32b75c0`) |
+| **FR-14** | Room occupancy & utilization summary reports (`GET /api/reports/summary`) | F-13 | **Sprint 3** | AC-14 | `TEST-14` | `server/tests/sprint3-reports.test.ts` | **PASS (TDD)** (`v0.3.0-final` / `32b75c0`) |
 | **BR-01** | Contiguous slots (1–5h Off-Peak; max 3h overlapping Peak 18:00–22:00) | F-04 | **Sprint 1 (Rev. Lab 7)** | AC-04a, AC-04b, AC-04h | `TEST-04a`, `04b`, `04h` | `server/tests/booking.test.ts`, `conflict.test.ts`, `lab7-rules-pricing.test.ts` | **PASS (TDD)** (`v0.1.2-lab7`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **BR-02** | Exclusive room reservation (1 active claim per slot; `FOR UPDATE` lock) | F-04 | **Sprint 1 (Rev. Lab 6)** | AC-04b | `TEST-04b`, `04e`, `DEF-SS-01` | `server/tests/conflict.test.ts`, `server/tests/lab6-defects.test.ts` | **PASS** (`v0.1.0-sprint1`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **BR-03** | Operating window enforcement (Slots 0..13, 10:00–24:00 ICT) | F-02, F-03 | **Sprint 1** | AC-03, AC-04c | `TEST-03`, `TEST-04c` | `server/tests/availability.test.ts`, `server/tests/booking.test.ts` | **PASS** (`v0.1.0-sprint1`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
@@ -37,21 +37,17 @@
 | **BR-11** | Daily customer online quota (`<= 6` hrs/day; excludes `CANCELLED` & self on reschedule) | F-04, F-08 | **Lab 7 & Sprint 2** | AC-04i, AC-10 | `TEST-04i`, `TEST-10` | `server/tests/lab7-rules-pricing.test.ts`, `server/tests/sprint2.test.ts` | **PASS (TDD)** (`v0.1.2-lab7`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **BR-12** | Flat room hourly pricing (200/350/500) & server-calculated `totalPrice` | F-02..F-08 | **Lab 7 & Sprint 2** | AC-02b, AC-04j, AC-07, AC-10 | `TEST-02b`, `04j`, `07`, `10` | `server/tests/lab7-rules-pricing.test.ts`, `server/tests/sprint2.test.ts` | **PASS (TDD)** (`v0.1.2-lab7`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
 | **NFR-01** | Password hashed with `bcrypt` (salt rounds `>= 10`) | F-01, F-11 | **Sprint 1 & 3** | AC-01d, AC-12 | `TEST-01d`, `TEST-12` | `server/tests/auth.test.ts`, `server/tests/sprint3-register.test.ts` | **PASS** (`v0.1.0-sprint1`, `feat/sprint3-and-d2-release`) |
-| **NFR-02** | Unauthenticated/unauthorized access yields HTTP `401`/`403` | All Protected | **Sprint 1–3** | AC-01b, AC-01c, AC-05b, AC-12 | `TEST-01b`, `01c`, `05b`, `07`–`12` | `server/tests/auth.test.ts`, `views.test.ts`, `sprint2.test.ts`, `sprint3-register.test.ts` | **PASS** (`v0.1.0-sprint1`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
-| **NFR-03** | Multi-slot bookings execute inside ACID transaction | F-04, F-07, F-08 | **Sprint 1 & 2** | AC-04f | `TEST-04f` | `server/tests/booking.test.ts` | **PASS** (`v0.1.0-sprint1`, `v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
-| **NFR-04** | Availability query latency `< 200 ms` with `>= 50` bookings | F-03 | **Sprint 2** | AC-03b | `TEST-03b` | `server/tests/sprint2.test.ts` | **PASS** (`v0.2.0-sprint2`, `feat/sprint3-and-d2-release`) |
-| **NFR-05** | Reproducible container execution & Cloud Run durability | Infrastructure | **Lab 5–7 & D2** | Container/CI checks + Cloud Run post-deploy | `docker.test.ts`, `ready.test.ts`, `ci.test.ts` | **CI/Container:** `docker.test.ts`, `ready.test.ts`, `ci.test.ts`<br>**Cloud Run Deploy & Persistence:** `.github/workflows/deploy.yml` | **CI/Container:** **PASS** (`feat/sprint3-and-d2-release`)<br>**Cloud Run & Persistence:** **PASS** on `v0.1.2-lab7` & `v0.2.0-sprint2`; **PENDING Release PR** (`main` / `v0.3.0-rc1`) |
+| **NFR-02** | Unauthenticated/unauthorized access (`401`/`403`) & CORS allowlist (`TD-01`) | All Protected + F-14 | **Sprint 1–3** | AC-01b, AC-01c, AC-05b, AC-12..14, AC-14-POLISH | `TEST-01b`, `01c`, `05b`, `07`–`14`, `14-POLISH` | `auth.test.ts`, `views.test.ts`, `sprint2.test.ts`, `sprint3-register.test.ts`, `sprint3-rooms.test.ts`, `sprint3-reports.test.ts`, `sprint3-cors-polish.test.ts` + Live GCP API checks | **PASS (TDD)** (`v0.3.0-final` / `32b75c0`) |
+| **NFR-03** | Multi-slot bookings execute inside ACID transaction | F-04, F-07, F-08 | **Sprint 1 & 2** | AC-04f | `TEST-04f` | `server/tests/booking.test.ts` | **PASS** (`v0.3.0-final` / `32b75c0`) |
+| **NFR-04** | Availability query latency `< 200 ms` with `>= 50` bookings | F-03 | **Sprint 2** | AC-03b | `TEST-03b` | `server/tests/sprint2.test.ts` (measured `84 ms` on 54 bookings) | **PASS** (`v0.3.0-final` / `32b75c0`) |
+| **NFR-05** | Reproducible container execution & Cloud Run durability | Infrastructure | **Lab 5–7 & Final** | Container/CI checks + Cloud Run post-deploy & durability | `docker.test.ts`, `ready.test.ts`, `ci.test.ts` | **CI/Container:** `docker.test.ts`, `ready.test.ts`, `ci.test.ts`<br>**Cloud Run Deploy & Persistence:** `.github/workflows/deploy.yml` + Live GCP `/api/ready` & `BK-20261220-WC5A` persistence | **PASS** (`v0.3.0-final` / `32b75c0`) |
 
 ---
 
-## 2. Coverage Summary & Explicit Gaps (Honest Status on `feat/sprint3-and-d2-release`)
+## 2. Final Coverage Summary (`v0.3.0-final` / `main` Commit `32b75c0`)
 
-* **Covered & Passing (Local `--runInBand` & Staging CI):**
-  * **Sprint 1 + Lab 7:** 6/6 FRs (`FR-01`–`FR-06`), 10/10 BRs (`BR-01`–`BR-08`, `BR-11`, `BR-12`), and 3/3 app NFRs (`NFR-01`–`NFR-03`) are implemented, tested, and passing.
-  * **Sprint 2 (`v0.2.0-sprint2`):** 5/5 FRs (`FR-07`–`FR-11`), 2/2 BRs (`BR-09`, `BR-10`), and `NFR-04` (`< 200 ms`) are 100% implemented, tested, and passing.
-  * **Sprint 3 Deliverable 2 Slice (`feat/sprint3-and-d2-release`):** `FR-12` (`F-11` Customer Self-Registration, `TEST-12`) is implemented, tested, and passing locally/CI; production Cloud Run verification awaits the Release PR (`main` / `v0.3.0-rc1`).
-  * **Infrastructure (`NFR-05`):** Container/CI static and readiness checks pass on `feat/sprint3-and-d2-release`; Cloud Run deployment and post-deployment persistence verification for the integrated candidate are **Pending Release PR** into `main`.
-* **Uncovered / Planned (Deferred to Final Release by 13 Dec 2026):**
-  * **`FR-13` (`F-12` Room Management CRUD — `AC-13` / `TEST-13`):** Contract specified in `docs/sprints/sprint-3/contracts.md`; implementation and automated tests are **Planned** (not executed).
-  * **`FR-14` (`F-13` Appointment Summary & Occupancy Reports — `AC-14` / `TEST-14`):** Contract specified in `docs/sprints/sprint-3/contracts.md`; implementation and automated tests are **Planned** (not executed).
-  * **`DEF-SS-04 (4B)` & `F-14` (`AC-14-POLISH` / `TEST-14-POLISH`):** Origin-restricted CORS (`CORS_ORIGIN`), final UI polish, and demonstration video are **Planned** for completion by 13 December 2026 (see [`docs/sprints/sprint-3/remaining-work.md`](../sprints/sprint-3/remaining-work.md)).
+* **100% Baseline Coverage (`0` Uncovered / `0` Failed / `0` Skipped):**
+  * **Sprint 1 + Lab 7:** `6/6` FRs (`FR-01`–`FR-06`), `10/10` BRs (`BR-01`–`BR-08`, `BR-11`, `BR-12`), and `3/3` app NFRs (`NFR-01`–`NFR-03`) — **PASS**.
+  * **Sprint 2 (`v0.2.0-sprint2`):** `5/5` FRs (`FR-07`–`FR-11`), `2/2` BRs (`BR-09`, `BR-10`), and `NFR-04` (`< 200 ms`, measured `84 ms`) — **PASS**.
+  * **Sprint 3 Final (`v0.3.0-final`, `32b75c0`):** `3/3` FRs (`FR-12` `F-11`, `FR-13` `F-12`, `FR-14` `F-13`), `F-14` CORS Allowlist Hardening (`TD-01` / `DEF-SS-04 (4B)` / `TEST-14-POLISH`), and `NFR-05` — **PASS**.
+  * **Combined Automated Verification:** `16/16` server test suites (`136/136` tests) + `12/12` client structural smoke tests = **`148/148` tests passing (100%)** under `--runInBand` and GitHub Actions `CI & Docker Build`.

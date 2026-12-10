@@ -4,18 +4,20 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import { prisma } from './prisma';
+import { corsOptionsDelegate } from './config/cors';
 import { authRouter } from './routes/auth.routes';
 import { bookingRouter } from './routes/booking.routes';
 import { roomRouter } from './routes/room.routes';
 import { availabilityRouter } from './routes/availability.routes';
 import { roomBlockRouter } from './routes/roomBlock.routes';
+import { reportRouter } from './routes/report.routes';
 
 dotenv.config();
 
 export const app: Application = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors(corsOptionsDelegate));
 app.use(express.json());
 
 // Basic health check route
@@ -91,6 +93,7 @@ app.use('/api/bookings', bookingRouter);
 app.use('/api/rooms', roomRouter);
 app.use('/api/availability', availabilityRouter);
 app.use('/api/room-blocks', roomBlockRouter);
+app.use('/api/reports', reportRouter);
 
 // Unmatched API 404 handler (strictly catches /api and /api/* so they NEVER fall through to HTML)
 app.all(['/api', '/api/*'], (_req: Request, res: Response) => {

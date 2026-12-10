@@ -19,14 +19,45 @@
 
 ## 2. Summary of Sprint 2 / Deliverable 2 Issues & Pull Requests
 
-| Issue | Title / Scope | Primary Owner | Reviewer | Branch Name | PR Target | Status | Verdict |
-| :---: | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| **D2 Issue 1** | `[D2 - Issue 1] Define Sprint 2 & Sprint 3 Contracts and Lab 6 Baseline Sign-off` | `@lephirada` | `@Phenwatsa` | `docs/sprint2-3-contracts` | [PR #46](https://github.com/Phenwatsa/singslot-karaoke/pull/46) (`sprint-1-staging`) | **Approved** | **Merged** |
-| **D2 Issue 2** | `[D2 - Issue 2] Implement Sprint 2 Operations Increment: Walk-in, Cancel/Reschedule, RoomBlock & Search` | `@Phenwatsa` | `@lephirada` | `feat/sprint2-complete` | [PR #52](https://github.com/Phenwatsa/singslot-karaoke/pull/52) (`sprint-1-staging` $\rightarrow$ `main` `v0.2.0-sprint2`) | **Approved** | **Ready to Merge** |
+|     Issue      | Title / Scope                                                                                            | Primary Owner |   Reviewer   | Branch Name                | PR Target                                                                                                                  |    Status    |      Verdict       |
+| :------------: | :------------------------------------------------------------------------------------------------------- | :-----------: | :----------: | :------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :----------: | :----------------: |
+| **D2 Issue 1** | `[D2 - Issue 1] Define Sprint 2 & Sprint 3 Contracts and Lab 6 Baseline Sign-off`                        | `@lephirada`  | `@Phenwatsa` | `docs/sprint2-3-contracts` | [PR #46](https://github.com/Phenwatsa/singslot-karaoke/pull/46) (`sprint-1-staging`)                                       | **Approved** |     **Merged**     |
+| **D2 Issue 2** | `[D2 - Issue 2] Implement Sprint 2 Operations Increment: Walk-in, Cancel/Reschedule, RoomBlock & Search` | `@Phenwatsa`  | `@lephirada` | `feat/sprint2-complete`    | [PR #52](https://github.com/Phenwatsa/singslot-karaoke/pull/52) (`sprint-1-staging` $\rightarrow$ `main` `v0.2.0-sprint2`) | **Approved** | **Ready to Merge** |
 
 ---
 
 ## 3. Detailed Peer Review Logs
+
+### 📌 D2 — Issue 1: Sprint 2 & Sprint 3 Contracts (`F-07`–`F-14`, `NFR-04`)
+
+- **PR Link:** [PR #46](https://github.com/Phenwatsa/singslot-karaoke/pull/46)
+- **Branch:** `docs/sprint2-3-contracts`
+- **Primary Owner:** `@lephirada`
+- **Reviewer:** `@Phenwatsa`
+- **PR Target:** `sprint-1-staging`
+- **Commit Trail:** `9bbe72a` (Sprint 2 & 3 contracts) $\rightarrow$ `7a995cc` (resolve PR #46 review feedback) $\rightarrow$ `0587177` (merged into `sprint-1-staging`)
+- **Status:** **Approved**
+- **Verdict:** **Merged**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@Phenwatsa`):**
+
+  > All previous review comments have been addressed. The API contracts, validation rules, and per-room report specifications are now consistent and complete.
+  >
+  > The PR scope is correct. No further changes requested.
+  >
+  > Approved
+  - **Status:** **Approved**
+
+- **Developer Response (`@lephirada`):**
+
+  > Thank you for the thorough review and approval! Merging PR [#46](https://github.com/Phenwatsa/singslot-karaoke/pull/46) into sprint-1-staging now.
+  > I will record this PR review trail in docs/sprints/sprint-2/reviewer.md (alongside tests.md) in [D2 - Issue 2] once [Lab 7 - Issue 2] is merged and we branch for Sprint 2 implementation.
+
+- **Outcome:** PR #46 approved by `@Phenwatsa` and merged into `sprint-1-staging`.
+
+---
 
 ### 📌 D2 — Issue 2: Sprint 2 Operations Increment (`F-07`–`F-10`, `BR-09`, `BR-10`, `NFR-04`)
 
@@ -45,9 +76,11 @@
 #### 🔍 Review Discussion & Verification Notes
 
 - **Developer (`@Phenwatsa`):**
+
   > Implemented the complete Sprint 2 operations increment (`F-07` Staff Walk-in Booking Counter, `F-08` Booking Cancellation & Rescheduling with `BR-09` 24-hour advance policy, `F-09` Staff Slot Maintenance & Blockout with `BR-10` conflict prevention, `F-10` Booking Search & Multi-Criteria Filtering, and `NFR-04` availability latency `< 200 ms`) strictly against `docs/sprints/sprint-2/contracts.md`. Following review feedback, expanded `TEST-08` in `server/tests/sprint2.test.ts` to assert `CUSTOMER` `403 FORBIDDEN` across `GET`, `POST`, and `DELETE /api/room-blocks`, and archived the complete verbatim RED → GREEN terminal logs in `docs/sprints/sprint-2/tests.md`. Ready for final approval.
 
 - **Reviewer (`@lephirada`):**
+
   > Reviewed and verified against the Sprint 2 requirements.
   >
   > The previously identified issues have been addressed:
@@ -63,6 +96,7 @@
   - **Status:** **Approved**
 
 - **Developer Response (`@Phenwatsa`):**
+
   > Thank you @lephirada for the thorough review and approval! I have recorded the peer review approval in `docs/sprints/sprint-2/reviewer.md`. PR #52 is ready to merge into `sprint-1-staging`, followed by our promotion PR to `main` and release tag `v0.2.0-sprint2`.
 
 - **Outcome:** PR #52 approved by `@lephirada` on 2026-11-26 and cleared for merge into `sprint-1-staging` and promotion to `main` (`v0.2.0-sprint2`).

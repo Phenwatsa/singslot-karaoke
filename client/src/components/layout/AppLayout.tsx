@@ -3,12 +3,12 @@ import { MicVocal, Calendar, User, ShieldCheck, LogOut, Sparkles, ChevronDown } 
 
 interface AppLayoutProps {
   children: React.ReactNode;
-  activeNav?: 'booking' | 'my-bookings' | 'staff-schedule' | 'login';
+  activeNav?: 'booking' | 'my-bookings' | 'staff-schedule' | 'login' | 'register';
   userRole?: 'CUSTOMER' | 'STAFF' | null;
   userName?: string | null;
   userEmail?: string | null;
   onLogout?: () => void;
-  onNavigate?: (route: 'booking' | 'my-bookings' | 'staff-schedule' | 'login') => void;
+  onNavigate?: (route: 'booking' | 'my-bookings' | 'staff-schedule' | 'login' | 'register') => void;
 }
 
 // Cute Pastel Rounded Star from reference aesthetic
@@ -158,9 +158,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                 <span className="hidden text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:inline">
                   Karaoke System
                 </span>
-                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 border border-emerald-200/80 shadow-xs">
-                  v1.0.1 - Cloud Verified
-                </span>
               </div>
             </div>
           </div>
@@ -282,17 +279,17 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               <div className="flex items-center gap-2.5">
                 {/* Register Button: Pale Milky Yellow to Baby Pink Gradient (exact star match) */}
                 <button
-                  onClick={() => onNavigate?.('login')}
+                  onClick={() => onNavigate?.('register')}
                   title="Create new account (Registration)"
-                  className="rounded-full bg-gradient-to-r from-[#fef8c6] via-[#fee6e3] to-[#fbcfe8] px-5 py-1.5 text-sm font-extrabold text-purple-900 shadow-sm shadow-pink-100/60 hover:brightness-105 active:scale-95 transition-all border border-[#fbcfe8]/70"
+                  className="rounded-full bg-gradient-to-r from-[#fef8c6] via-[#fee6e3] to-[#fbcfe8] px-5 py-1.5 text-sm font-extrabold text-purple-900 shadow-sm shadow-pink-100/60 hover:brightness-105 active:scale-95 transition-all border border-[#fbcfe8]/70 cursor-pointer"
                 >
                   Register
                 </button>
                 {/* Sign In Button: Pink to Purple to Blue Gradient */}
                 <button
                   onClick={() => onNavigate?.('login')}
-                  title="User sign in (Active in Issue #2)"
-                  className="rounded-full bg-gradient-to-r from-pink-300 via-purple-300 to-sky-300 px-5 py-1.5 text-sm font-extrabold text-purple-900 shadow-sm shadow-purple-100 hover:brightness-105 active:scale-95 transition-all border border-pink-200/50"
+                  title="User sign in"
+                  className="rounded-full bg-gradient-to-r from-pink-300 via-purple-300 to-sky-300 px-5 py-1.5 text-sm font-extrabold text-purple-900 shadow-sm shadow-purple-100 hover:brightness-105 active:scale-95 transition-all border border-pink-200/50 cursor-pointer"
                 >
                   Sign In
                 </button>
@@ -312,7 +309,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         <div className="mx-auto max-w-7xl px-4">
           <p>© 2026 SingSlot — Karaoke Room Reservation & Management System | CPE 334 Project</p>
           <p className="mt-1 text-slate-400">
-            Pastel Cosmic Light Theme • React, Vite, Tailwind CSS & Express • <span className="font-semibold text-purple-600">v1.0.1 - Cloud Verified</span>
+            Pastel Cosmic Light Theme • React, Vite, Tailwind CSS &amp; Express
           </p>
         </div>
       </footer>

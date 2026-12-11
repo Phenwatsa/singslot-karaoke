@@ -115,8 +115,8 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 | **1. Required Behavior** | All `14/14` baseline features (`F-01`–`F-14`), `14/14` FRs, `12/12` BRs, and `5/5` NFRs implemented and verified live on GCP. | **MET** |
 | **2. Automated Tests & Regression** | `148/148` automated tests (`136` server + `12` client) passing 100% under `--runInBand`; `0` disabled/skipped tests; `0` TS/build errors. | **MET** |
 | **3. Peer Review & Integration** | Every PR into `sprint-1-staging` and `main` peer-reviewed with zero self-approvals; full audit trail in `docs/sprints/sprint-{1,2,3}/reviewer.md`. | **MET** |
-| **4. Independent Acceptance** | Lab 6 Independent UAT signed off by Whatsss Team; `v0.3.0-final` re-test recorded in Section D.3. | **MET** *(Confirm D.3 re-test row)* |
-| **5. Deployment & Durability** | Deployed via `.github/workflows/deploy.yml` to GCP Cloud Run + Cloud SQL PostgreSQL 16 (`https://singslot-4o7kwmd5ma-as.a.run.app`). | **MET** *(Confirm D.6 revision ID)* |
+| **4. Independent Acceptance** | Lab 6 Independent UAT signed off by Whatsss Team; `v0.3.0-final` independent re-test tester identity, date, and results awaiting Issue #61 handoff in Section D.3. | **PENDING** |
+| **5. Deployment & Durability** | Deployed via `.github/workflows/deploy.yml` to `https://singslot-4o7kwmd5ma-as.a.run.app` (`v0.3.0-final`, `/api/ready` `200`); explicit Cloud Run revision ID and post-restart durability log awaiting Issue #61 handoff in Section D.6. | **PENDING** |
 | **6. Documentation & Config** | `srs.md`, `features.md`, `system-sds.md`, `traceability.md` (`v1.5.0`), `README.md`, and synthetic `.env.example` files aligned with zero real secrets. | **MET** |
 
 ---

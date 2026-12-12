@@ -2,13 +2,14 @@
 ## Project: SingSlot — Karaoke Room Reservation & Management System
 **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 **Theme:** Topic 1 — Appointment and Scheduling System  
-**Document Version:** 1.4.0 (Deliverable 2 Staging Candidate — `feat/sprint3-and-d2-release`; target release `v0.3.0-rc1`)  
-**Date:** 27 November 2026  
+**Document Version:** 1.5.0 (Final Integrated Product Release — `v0.3.0-final` / `main` commit `32b75c0`)  
+**Date:** 11 December 2026  
 
 > **Revision History:**
 > - `1.2.0` (Nov 2026): Rigorous Engineering Baseline (Accepted Sprint 1 tag `v0.1.0-sprint1` / Lab 6 release `f3eb92d4`).
 > - `1.3.0` (25 Nov 2026): Lab 7 Adaptive Maintenance — revised `FR-02`–`FR-06`, `BR-01` (Peak-Hour online duration cap), `BR-04` (60-minute online advance cutoff preserving `isPast` for Walk-in), and added `BR-11` (6-hour daily customer quota) and `BR-12` (flat hourly room pricing & authoritative server-calculated `totalPrice`).
-> - `1.4.0` (27 Nov 2026): Deliverable 2 Staging Candidate (`feat/sprint3-and-d2-release`; target release `v0.3.0-rc1` pending Release PR) — integrated Sprint 2 (`F-07`–`F-10`, `v0.2.0-sprint2`), implemented Sprint 3 `F-11` Customer Self-Registration (`FR-12`), and aligned `NFR-04` (`< 200 ms`).
+> - `1.4.0` (27 Nov 2026): Deliverable 2 Release Candidate (`v0.3.0-rc1`) — integrated Sprint 2 (`F-07`–`F-10`, `v0.2.0-sprint2`), implemented Sprint 3 `F-11` Customer Self-Registration (`FR-12`), and aligned `NFR-04` (`< 200 ms`).
+> - `1.5.0` (11 Dec 2026): Final Integrated Product Release (`v0.3.0-final`, `main` commit `32b75c0`) — completed Sprint 3 `F-12` Room Management CRUD (`FR-13`), `F-13` Occupancy & Revenue Analytics (`FR-14`), and `F-14` CORS Hardening (`TD-01` / `DEF-SS-04 (4B)`) & Final UI Polish (`148/148` automated tests passing).
 
 ---
 
@@ -34,8 +35,8 @@ All operations interact with a persistent PostgreSQL database enforcing strict A
 
 | Role ID | Role Name | System Capabilities & Permissions |
 |---|---|---|
-| **ACT-01** | **Customer** | Authenticated patron. Can log in/out with seeded accounts, view active user identity (`/api/auth/me`), query room catalog and availability, submit 1–5 contiguous hour bookings online, view personal booking history (`/api/bookings/my`), and inspect personal booking details (`/api/bookings/:id`). Blocked from staff endpoints and other customers' reservations. |
-| **ACT-02** | **Staff** | On-premise venue employee. Can log in/out with seeded staff accounts, view active identity, query room availability, and inspect the venue-wide Master Schedule (`/api/bookings/master`) across all 9 rooms. Has administrative override to view all bookings. |
+| **ACT-01** | **Customer** | Authenticated patron. Can self-register (`/api/auth/register`), log in/out, view active user identity (`/api/auth/me`), query room catalog and availability, submit 1–5 contiguous hour bookings online (capped at 3h Peak, 60m cutoff, 6h daily quota), view personal booking history (`/api/bookings/my`), inspect personal booking details (`/api/bookings/:id`), and cancel/reschedule own bookings under the 24-hour policy (`BR-09`). Blocked from staff endpoints (`403`) and other customers' reservations (`403`). |
+| **ACT-02** | **Staff** | On-premise venue employee. Can log in/out, inspect and filter the venue-wide Master Schedule (`/api/bookings/master`), create walk-in counter bookings (`/api/bookings/walk-in`), manage slot maintenance blocks (`/api/room-blocks`), manage karaoke rooms (`/api/rooms` POST/PATCH/DELETE soft-deactivate), inspect occupancy/revenue analytics (`/api/reports/summary`), and view/manage customer bookings with administrative override. |
 
 ---
 
@@ -62,8 +63,8 @@ All operations interact with a persistent PostgreSQL database enforcing strict A
 3. **No Loyalty Points / Promotions:** Points and discounts are excluded.
 4. **No Multi-Branch Architecture:** Single establishment only.
 5. **No SMS / External Push Notifications:** Alerts are confined to the web interface.
-6. **Self-Registration Lifecycle:** Seeded accounts were used in Sprint 1; Customer Self-Registration (`F-11`, `POST /api/auth/register`) is implemented on `feat/sprint3-and-d2-release` (target release `v0.3.0-rc1`).
-7. **No Room Management CRUD in Sprint 1–2:** Seeded database fleet is used; dynamic CRUD (`F-12`) and Reports (`F-13`) are allocated to the final Sprint 3 release (13 Dec 2026).
+6. **Self-Registration Lifecycle:** Seeded accounts were used in Sprint 1; Customer Self-Registration (`F-11`, `POST /api/auth/register`) is completed and released in `v0.3.0-final`.
+7. **Room Management CRUD & Analytics Reports:** Seeded fleet was used in Sprints 1–2; dynamic Room Management CRUD (`F-12`, soft-deactivate) and Occupancy/Revenue Reports (`F-13`) are completed and released in `v0.3.0-final`.
 
 ---
 

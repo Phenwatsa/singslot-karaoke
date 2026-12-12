@@ -1,7 +1,7 @@
 # Part A — Final Working Product (35 Points)
 
 **Project:** SingSlot — Karaoke Room Reservation & Management System  
-**Assessed Final Release:** `v0.3.0-final` (`main` commit `32b75c0`, Release PR #66)  
+**Assessed Final Release:** `v0.3.0-final` (`main` commit `32b75c0`, Release PR #66, Cloud Run revision `singslot-00010-229`)  
 **Deployed Live URL:** `https://singslot-4o7kwmd5ma-as.a.run.app` (GCP Cloud Run `asia-southeast1` + Cloud SQL PostgreSQL 16)  
 **Verification Date:** 11 December 2026  
 
@@ -13,17 +13,17 @@ All 14 baseline features (`F-01`–`F-14`), 14 functional requirements (`FR-01`�
 
 | Feature ID | Feature Name | Linked Req / BR / NFR | Sprint | Final Status (`v0.3.0-final`) | Verification Evidence |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **F-01** | Seeded User Authentication & Session Lifecycle | `FR-01`, `BR-08`, `NFR-01`, `NFR-02` | Sprint 1 | **COMPLETE & VERIFIED** | `TEST-01`..`01e` (`auth.test.ts`), Live GCP API checks |
-| **F-02** | Room Catalog Display (9 Suites + Flat Pricing) | `FR-02`, `BR-03`, `BR-12` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-02`, `TEST-02b`, Live GCP UI |
-| **F-03** | Server-Calculated 14-Slot Availability Query | `FR-03`, `BR-03`, `BR-04`, `BR-12`, `NFR-04` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-03`, `TEST-03b`, `TEST-03c`, Live GCP UI |
+| **F-01** | Seeded User Authentication & Session Lifecycle | `FR-01`, `BR-08`, `NFR-01`, `NFR-02` | Sprint 1 | **COMPLETE & VERIFIED** | `TEST-01`..`01e` (`auth.test.ts`), Fig. A.9, Live GCP API checks |
+| **F-02** | Room Catalog Display (9 Suites + Flat Pricing) | `FR-02`, `BR-03`, `BR-12` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-02`, `TEST-02b`, Fig. A.10 |
+| **F-03** | Server-Calculated 14-Slot Availability Query | `FR-03`, `BR-03`, `BR-04`, `BR-12`, `NFR-04` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-03`, `TEST-03b`, `TEST-03c`, Fig. A.11 |
 | **F-04** | Customer Online Booking & Conflict Prevention | `FR-04`, `BR-01`–`06`, `BR-11`, `BR-12`, `NFR-03` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-04a`..`04j`, Fig. A.1 & A.3, Live GCP API |
 | **F-05** | Customer My Bookings & Booking Detail Isolation | `FR-05`, `BR-07`, `BR-12`, `NFR-02` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-05`, `TEST-05b`, Fig. A.2, Live GCP `403` check |
 | **F-06** | Staff Master Schedule Inspection | `FR-06`, `BR-08`, `BR-12` | Sprint 1 (Rev. Lab 7) | **COMPLETE & VERIFIED** | `TEST-06`, Fig. A.4 |
-| **F-07** | Staff Walk-in Booking Counter | `FR-07`, `BR-01`, `BR-02`, `BR-05`, `BR-06`, `BR-08`, `BR-12`, `NFR-03` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-07` (`sprint2.test.ts`), Live GCP Staff Console |
+| **F-07** | Staff Walk-in Booking Counter | `FR-07`, `BR-01`, `BR-02`, `BR-05`, `BR-06`, `BR-08`, `BR-12`, `NFR-03` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-07` (`sprint2.test.ts`), Fig. A.12 |
 | **F-08** | Booking Cancellation & Rescheduling (24h Policy) | `FR-09`, `FR-10`, `BR-07`, `BR-09`, `BR-11`, `BR-12` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-09`, `TEST-09a`, `TEST-10` (`sprint2.test.ts`), Fig. A.2 |
-| **F-09** | Staff Slot Maintenance & Blockout (`RoomBlock`) | `FR-08`, `BR-08`, `BR-10` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-08`, `TEST-08b` (`sprint2.test.ts`) |
+| **F-09** | Staff Slot Maintenance & Blockout (`RoomBlock`) | `FR-08`, `BR-08`, `BR-10` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-08`, `TEST-08b` (`sprint2.test.ts`), Fig. A.13 |
 | **F-10** | Staff Multi-Criteria Booking Search & Filter | `FR-11`, `BR-08` | Sprint 2 | **COMPLETE & VERIFIED** | `TEST-11` (`sprint2.test.ts`), Fig. A.4 |
-| **F-11** | Customer Online Self-Registration | `FR-12`, `NFR-01`, `NFR-02` | Sprint 3 | **COMPLETE & VERIFIED** | `TEST-12` (`sprint3-register.test.ts`) |
+| **F-11** | Customer Online Self-Registration | `FR-12`, `NFR-01`, `NFR-02` | Sprint 3 | **COMPLETE & VERIFIED** | `TEST-12` (`sprint3-register.test.ts`), Fig. A.9 |
 | **F-12** | Staff Room Management CRUD (Soft-Deactivate) | `FR-13`, `BR-08`, `BR-12`, `NFR-02` | Sprint 3 | **COMPLETE & VERIFIED** | `TEST-13` (`sprint3-rooms.test.ts`), Fig. A.5, Live GCP `403` check |
 | **F-13** | Staff Occupancy & Revenue Analytics Reports | `FR-14`, `BR-08`, `BR-12`, `NFR-02` | Sprint 3 | **COMPLETE & VERIFIED** | `TEST-14` (`sprint3-reports.test.ts`), Fig. A.6, Live GCP `403` check |
 | **F-14** | CORS Allowlist Hardening (`TD-01`) & Final UI Polish | `DEF-SS-04 (4B)`, `AC-14-POLISH`, `NFR-02`, `NFR-05` | Sprint 3 | **COMPLETE & VERIFIED** | `TEST-14-POLISH` (`sprint3-cors-polish.test.ts`), Live GCP CORS `403` check |
@@ -97,6 +97,46 @@ All screenshots below were captured directly against the final deployed producti
 - **Tested Version:** `v0.3.0-final` (`32b75c0`)
 
 ![Figure A.6 — Staff Analytics & Reports](../screenshots/final-release/06_gcp_staff_analytics_f13.png)
+
+---
+
+### Figure A.9 — Customer Self-Registration & Sign-In Modal (`F-01`, `F-11`, `FR-12`, `AC-12`)
+- **Role:** Anonymous / New Customer | **Tested Version:** `v0.3.0-final` (`32b75c0`, `singslot-00010-229`)
+- **Description:** Clicking **Register** opens the `Create Customer Account` tab directly (`POST /api/auth/register`, enforcing `role = CUSTOMER` and `bcrypt >= 10` rounds) with password visibility toggle (`Eye`/`EyeOff`) and clean modal reset on dismiss (`F-14` polish).
+
+![Figure A.9 — Customer Self-Registration Modal](../screenshots/final-release/10_gcp_register_modal_f11.png)
+
+---
+
+### Figure A.10 — Room Fleet Catalog with Flat Hourly Pricing (`F-02`, `FR-02`, `BR-12`, `AC-02`)
+- **Role:** Public / Customer | **Tested Version:** `v0.3.0-final` (`32b75c0`, `singslot-00010-229`)
+- **Description:** Displays all 9 active suites across Small (`S01`–`S03`, 4 pax, `฿200/hr`), Medium (`M01`–`M03`, 8 pax, `฿350/hr`), and Large (`L01`–`L03`, 12 pax, `฿500/hr`) tiers inside `<AppLayout>` / `<GlassCard>`.
+
+![Figure A.10 — Room Fleet Catalog](../screenshots/final-release/11_gcp_room_catalog_f02.png)
+
+---
+
+### Figure A.11 — Server-Calculated 14-Slot Live Availability Matrix (`F-03`, `FR-03`, `BR-03`, `BR-04`, `AC-03`)
+- **Role:** Public / Customer | **Tested Version:** `v0.3.0-final` (`32b75c0`, `singslot-00010-229`)
+- **Description:** Displays 14 discrete hourly slots (`10:00`–`24:00 ICT`) per room, dynamically marking elapsed/cutoff slots (`10:00`, `11:00`) as `Closed` and open slots as `Open` from `GET /api/availability`.
+
+![Figure A.11 — Live Room Schedule Availability Matrix](../screenshots/final-release/12_gcp_availability_matrix_f03.png)
+
+---
+
+### Figure A.12 — Staff Walk-in Booking Counter (`F-07`, `FR-07`, `AC-07`)
+- **Role:** `STAFF` (`staff@singslot.local`) | **Tested Version:** `v0.3.0-final` (`32b75c0`, `singslot-00010-229`)
+- **Description:** On-premise cashier counter (`POST /api/bookings/walk-in`) supporting 1–5 hour walk-in bookings (`!isPast` only, exempt from online-only 60m cutoff & Peak cap) with live server-aligned fare preview (`฿400 = 2h × ฿200`).
+
+![Figure A.12 — Staff Walk-in Booking Counter](../screenshots/final-release/13_gcp_staff_walkin_f07.png)
+
+---
+
+### Figure A.13 — Staff Room Maintenance & Blockout Panel (`F-09`, `FR-08`, `BR-10`, `AC-08`)
+- **Role:** `STAFF` (`staff@singslot.local`) | **Tested Version:** `v0.3.0-final` (`32b75c0`, `singslot-00010-229`)
+- **Description:** Staff maintenance blockout interface (`POST /api/room-blocks`) allowing slot blockouts while automatically protecting confirmed bookings (`409 BLOCK_CONFLICT` per `BR-10`).
+
+![Figure A.13 — Staff Maintenance & Blockout Panel](../screenshots/final-release/14_gcp_staff_maintenance_blocks_f09.png)
 
 ---
 

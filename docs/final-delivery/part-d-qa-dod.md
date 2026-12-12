@@ -78,14 +78,20 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 - **Independent Testing Team:** Whatsss Team (`@Pilaiwan3492` & `@Apichaya251400`)
 - **Accepted Release:** `f3eb92d4` (Cloud Run `singslot-00005-26q`, `2026-11-22`) — All Sprint 1 UAT journeys (`UAT-01`–`UAT-05`) and all Critical/High defects (`DEF-SS-01`–`DEF-SS-03`) verified **PASS & Accepted** (`docs/labs/lab-06/resolution-retest.md`).
 
-### Final Release (`v0.3.0-final`) Re-Test Table
-*(Note: Developer self-checks do not replace independent acceptance — confirm final independent re-test tester name & date with `@lephirada` from Issue #61 before exporting PDF.)*
+### Final Release (`v0.3.0-final`) Independent UAT Re-Test Table
+- **Test Environment:** Google Cloud Platform (GCP) — Cloud Run (`https://singslot-4o7kwmd5ma-as.a.run.app/`, revision `singslot-00010-229`)
+- **Independent UAT Tester:** **Pilaiwan Churdchu** (`@Pilaiwan3492`, `https://github.com/Pilaiwan3492`)
+- **Testing Date:** `12 December 2026`
 
 | **UAT Case ID** | **Journey / Affected Scope** | **Tester (Independent)** | **Expected Result** | **Actual Result** | **Version** |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **UAT-01..05** | Reused Lab 6 Sprint 1 Journeys (Login, Availability, Online Booking, My Bookings, Master Schedule) | Whatsss Team (`@Pilaiwan3492`, `@Apichaya251400`) / `[Confirm v0.3.0-final re-tester]` | Zero regressions; `totalPrice` & 60m/Peak rules enforced | PASS (Lab 6 signed off; `[Confirm v0.3.0-final re-test result]`) | `v0.3.0-final` (`32b75c0`) |
-| **UAT-06** | Sprint 2 Operations (Walk-in `F-07`, 24h Cancel/Reschedule `F-08`, RoomBlock `F-09`, Search `F-10`) | `[Confirm independent tester with @lephirada]` | Walk-in succeeds; `<24h` cancel rejected; block on booked slot rejected (`409`) | `[Confirm result]` | `v0.3.0-final` (`32b75c0`) |
-| **UAT-07** | Sprint 3 Release (`F-11` Self-Register, `F-12` Room CRUD soft-deactivate, `F-13` Analytics, `F-14` CORS) | `[Confirm independent tester with @lephirada]` | Register creates `CUSTOMER`; deactivated room hidden; Analytics matches confirmed bookings; disallowed CORS rejected (`403`) | `[Confirm result]` | `v0.3.0-final` (`32b75c0`) |
+| **UAT-01..05** | Sprint 1 Regression (Room Catalog, Availability Matrix, Room Booking, Booking Persistence, Peak Hour Limit, Staff Master Schedule) | Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`) | Zero regressions; `totalPrice` & 60m/Peak rules enforced | **PASS (6/6):** Room Catalog, Availability Matrix, Room Booking, Booking Persistence, Peak Hour Limit, Staff Master Schedule all passed live on Cloud Run. | `v0.3.0-final` (`32b75c0`, `singslot-00010-229`) |
+| **UAT-06** | Sprint 2 Operations (Walk-in `F-07`, 24h Cancel/Reschedule `F-08`, RoomBlock `F-09`, Search & Detail `F-10`) | Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`) | Walk-in succeeds; `<24h` cancel/reschedule enforced; maintenance block on booked slot rejected (`409`); search/detail accurate | **PASS (7/7):** Walk-in Counter, Maintenance Block on Available Slots, Maintenance Conflict Prevention, Search and Filter, Booking Detail, Booking Cancellation, Booking Rescheduling all passed live on Cloud Run. | `v0.3.0-final` (`32b75c0`, `singslot-00010-229`) |
+| **UAT-07** | Sprint 3 Final Features (`F-11` Customer Registration & New Login, `F-12` Room Management Add/Edit/Deactivate & Deactivated Visibility, `F-13` Analytics & Reports) | Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`) | Register creates `CUSTOMER` & logs in; room CRUD works & deactivated room hidden from availability; Analytics matches confirmed bookings | **PASS (7/7):** Customer Registration, Login with Newly Registered Account, Room Management, Add/Edit Room, Room Deactivation, Deactivated Room Visibility, Analytics & Reports all passed live on Cloud Run. | `v0.3.0-final` (`32b75c0`, `singslot-00010-229`) |
+
+**Overall Independent UAT Summary (`v0.3.0-final` / `singslot-00010-229`, `12 December 2026`):**
+- **Total:** **20 / 20 PASS** (`Sprint 1: 6/6`, `Sprint 2: 7/7`, `Sprint 3: 7/7`), `0 FAIL`, `0 BLOCKED`, `0 Not Tested`.
+- **Acceptance Decision:** **ACCEPTED** — Signed off by **Pilaiwan Churdchu** (`@Pilaiwan3492`, `https://github.com/Pilaiwan3492`).
 
 ---
 
@@ -115,8 +121,8 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 | **1. Required Behavior** | All `14/14` baseline features (`F-01`–`F-14`), `14/14` FRs, `12/12` BRs, and `5/5` NFRs implemented and verified live on GCP. | **MET** |
 | **2. Automated Tests & Regression** | `148/148` automated tests (`136` server + `12` client) passing 100% under `--runInBand`; `0` disabled/skipped tests; `0` TS/build errors. | **MET** |
 | **3. Peer Review & Integration** | Every PR into `sprint-1-staging` and `main` peer-reviewed with zero self-approvals; full audit trail in `docs/sprints/sprint-{1,2,3}/reviewer.md`. | **MET** |
-| **4. Independent Acceptance** | Lab 6 Independent UAT signed off by Whatsss Team; `v0.3.0-final` independent re-test tester identity, date, and results awaiting Issue #61 handoff in Section D.3. | **PENDING** |
-| **5. Deployment & Durability** | Deployed via `.github/workflows/deploy.yml` to `https://singslot-4o7kwmd5ma-as.a.run.app` (`v0.3.0-final`, `/api/ready` `200`); explicit Cloud Run revision ID and post-restart durability log awaiting Issue #61 handoff in Section D.6. | **PENDING** |
+| **4. Independent Acceptance** | Lab 6 UAT signed off by Whatsss Team; `v0.3.0-final` (`singslot-00010-229`) independent re-test by **Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`)** passed **20/20** (`Sprint 1: 6/6`, `Sprint 2: 7/7`, `Sprint 3: 7/7`, `0 FAIL`) — **ACCEPTED**. | **MET** |
+| **5. Deployment & Durability** | Deployed via `.github/workflows/deploy.yml` (`Deploy demo #8`, Success `4m 40s`) to Cloud Run revision **`singslot-00010-229`** (`sha256:61422f66...`, Smoke Tests PASS); historical records across `singslot-00005-26q` -> `singslot-00007-vd5` -> `singslot-00010-229` persist intact in Cloud SQL. | **MET** |
 | **6. Documentation & Config** | `srs.md`, `features.md`, `system-sds.md`, `traceability.md` (`v1.5.0`), `README.md`, and synthetic `.env.example` files aligned with zero real secrets. | **MET** |
 
 ---
@@ -124,10 +130,14 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 ## D.6 GCP Deployment, Durability Proof & Reproducible Setup Summary
 
 ### Deployment & Durability Verification (`v0.3.0-final`)
-- **Live URL:** `https://singslot-4o7kwmd5ma-as.a.run.app` | **Release:** `v0.3.0-final` (`main` commit `32b75c0`)
-- **Cloud Run Revision:** `[Confirm exact Cloud Run revision ID from Issue #61 / Deploy demo run with @lephirada]`
-- **Post-Deployment Checks:** `/api/ready` returned `HTTP 200 {"status":"ready","db":"connected"}`; live booking `BK-20261220-WC5A` persisted and retrieved across browser reload and API queries; live `401`/`403`/`400` security & rule checks verified (Part A §A.3).
-- **Durability Across Restart / Redeployment:** Historical reservations created in earlier releases (`BK-20261122-LB00` from Lab 6 `singslot-00005-26q`, `BK-20261220-HQL6` from Lab 7 `singslot-00007-vd5`) remain retrievable intact in Cloud SQL PostgreSQL on `v0.3.0-final` (visible in Figure A.2 *Past & Cancelled History*), confirming durable persistence across multiple Cloud Run container redeployments and revisions. *(Add explicit Issue #61 restart/redeploy log timestamp if captured by `@lephirada`.)*
+- **Live URL:** `https://singslot-4o7kwmd5ma-as.a.run.app` | **Release:** `v0.3.0-final` (`main` commit `32b75c005817e640617c68f037b9406b69f3ec7a`, Release PR #66)
+- **Delivery Pipeline Run:** GitHub Actions `Deploy demo #8` (`test / test-and-docker` `2m 1s` PASS -> `deploy` `2m 29s` PASS, total `4m 40s`)
+- **Immutable Image Digest:** `sha256:61422f660ad25d54afafce9dd347b628dd8dcc7bfbd1bbed26258ac714ace1a4`
+- **Active Cloud Run Revision:** **`singslot-00010-229`** (100% traffic)
+- **Automated Post-Deployment Smoke Tests:** `Passed (Health, Readiness/DB, Static HTML, 9 Seeded Rooms)` plus live `/api/ready` `200`, booking `BK-20261220-WC5A`, and live `401`/`403`/`400` security checks (Part A §A.3).
+- **Durability Across Redeployment / Revision Rollout:** Redeploying the Cloud Run service through new container revisions (`singslot-00005-26q` [Lab 6] -> `singslot-00007-vd5` [Sprint 2] -> **`singslot-00010-229`** [`v0.3.0-final`]) preserved all prior Cloud SQL PostgreSQL records intact: reservations `BK-20261122-LB00` (created on `singslot-00005-26q`) and `BK-20261220-HQL6` (created on `singslot-00007-vd5`) remain retrievable alongside new booking `BK-20261220-WC5A` on revision `singslot-00010-229` (Figure A.2).
+
+![Figure D.1 — GitHub Actions Deploy demo #8 Summary (Cloud Run Revision singslot-00010-229)](../screenshots/final-release/09_gcp_deploy_summary_00010_229.png)
 
 ### Reproducible Setup & Deployment Summary (Zero Real Secrets)
 - **Prerequisites:** Node.js `v20+`, npm `v10+`, PostgreSQL `16` (or Docker Compose).

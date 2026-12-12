@@ -40,17 +40,18 @@
 | **NFR-02** | Unauthenticated/unauthorized access (`401`/`403`) & CORS allowlist (`TD-01`) | All Protected + F-14 | **Sprint 1–3** | AC-01b, AC-01c, AC-05b, AC-12..14, AC-14-POLISH | `TEST-01b`, `01c`, `05b`, `07`–`14`, `14-POLISH` | `auth.test.ts`, `views.test.ts`, `sprint2.test.ts`, `sprint3-register.test.ts`, `sprint3-rooms.test.ts`, `sprint3-reports.test.ts`, `sprint3-cors-polish.test.ts` + Live GCP API checks | **PASS (TDD)** (`v0.3.0-final` / `32b75c0`) |
 | **NFR-03** | Multi-slot bookings execute inside ACID transaction | F-04, F-07, F-08 | **Sprint 1 & 2** | AC-04f | `TEST-04f` | `server/tests/booking.test.ts` | **PASS** (`v0.3.0-final` / `32b75c0`) |
 | **NFR-04** | Availability query latency `< 200 ms` with `>= 50` bookings | F-03 | **Sprint 2** | AC-03b | `TEST-03b` | `server/tests/sprint2.test.ts` (measured `84 ms` on 54 bookings) | **PASS** (`v0.3.0-final` / `32b75c0`) |
-| **NFR-05** | Reproducible container execution & Cloud Run durability | Infrastructure | **Lab 5–7 & Final** | Container/CI checks + Cloud Run post-deploy & durability | `docker.test.ts`, `ready.test.ts`, `ci.test.ts` | **CI/Container:** `docker.test.ts`, `ready.test.ts`, `ci.test.ts` (**PASS**)<br>**Cloud Run Deploy & Restart Durability:** `.github/workflows/deploy.yml` + Live GCP `/api/ready` (**PASS**); explicit `v0.3.0-final` revision ID & restart durability log **PENDING** Issue #61 handoff | **CI/Container: PASS** (`32b75c0`)<br>**Restart Durability Log: PENDING** |
+| **NFR-05** | Reproducible container execution & Cloud Run durability | Infrastructure | **Lab 5–7 & Final** | Container/CI checks + Cloud Run post-deploy & durability | `docker.test.ts`, `ready.test.ts`, `ci.test.ts` | **CI/Container:** `docker.test.ts`, `ready.test.ts`, `ci.test.ts`<br>**Cloud Run Deploy & Durability:** `Deploy demo #8` (`singslot-00010-229`, `sha256:61422f66...`, Smoke Tests PASS; historical records from `singslot-00005-26q`/`00007-vd5` persisted intact) | **PASS** (`v0.3.0-final` / `32b75c0`) |
 
 ---
 
 ## 2. Final Coverage Summary (`v0.3.0-final` / `main` Commit `32b75c0`)
 
-* **Automated & Live Verification (`v0.3.0-final` / `32b75c0`):**
+* **100% Automated & Production Deployment Coverage (`v0.3.0-final` / `32b75c0`, Cloud Run `singslot-00010-229`):**
   * **Sprint 1 + Lab 7:** `6/6` FRs (`FR-01`–`FR-06`), `10/10` BRs (`BR-01`–`BR-08`, `BR-11`, `BR-12`), and `3/3` app NFRs (`NFR-01`–`NFR-03`) — **PASS**.
   * **Sprint 2 (`v0.2.0-sprint2` -> `v0.3.0-final`):** `5/5` FRs (`FR-07`–`FR-11`), `2/2` BRs (`BR-09`, `BR-10`), and `NFR-04` (`< 200 ms`, measured `84 ms`) — **PASS**.
-  * **Sprint 3 Final (`v0.3.0-final`, `32b75c0`):** `3/3` FRs (`FR-12` `F-11`, `FR-13` `F-12`, `FR-14` `F-13`), `F-14` CORS Allowlist Hardening (`TD-01` / `DEF-SS-04 (4B)` / `TEST-14-POLISH`) — **PASS**.
-  * **Combined Automated Verification:** `16/16` server test suites (`136/136` tests) + `12/12` client structural smoke tests = **`148/148` tests passing (100%)** under `--runInBand` and GitHub Actions `CI & Docker Build`.
-* **Explicit Remaining Pre-Submission Evidence Items (Honest Disclosure):**
-  * **`NFR-05` Cloud Run Revision & Restart Durability Log:** Container/CI checks and live `/api/ready` + cross-release booking retrieval pass on `v0.3.0-final`; the explicit Cloud Run revision ID and post-restart durability record from Issue #61 are **PENDING** integration from `@lephirada`.
-  * **Final PDF Page References & Part E Video Link:** Appendix page numbers (`[TBD]`) and the Unlisted YouTube link / timestamps are **PENDING** joint Final PDF assembly and video recording prior to 13 December 2026 submission.
+  * **Sprint 3 Final (`v0.3.0-final`, `32b75c0`):** `3/3` FRs (`FR-12` `F-11`, `FR-13` `F-12`, `FR-14` `F-13`), `F-14` CORS Allowlist Hardening (`TD-01` / `DEF-SS-04 (4B)` / `TEST-14-POLISH`), and `NFR-05` (`singslot-00010-229` deployment + cross-revision Cloud SQL durability) — **PASS**.
+  * **Combined Automated Verification:** `16/16` server test suites (`136/136` tests) + `12/12` client structural smoke tests = **`148/148` tests passing (100%)** under `--runInBand` and GitHub Actions `Deploy demo #8`.
+* **Final Submission Verification Complete (`2026-12-12`):**
+  * **Independent UAT Re-Test (`v0.3.0-final` / `singslot-00010-229`):** **20 / 20 PASS — ACCEPTED** by Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`).
+  * **Final Self-Contained PDF (`final_sec131_singslot.pdf`):** Parts 0–E (`p. 1–32`) and complete embedded Appendices A–D (`p. 33–84`) indexed in `docs/final-delivery/part-c-traceability.md`.
+  * **Part E Joint Demonstration Video:** Unlisted YouTube link `https://www.youtube.com/watch?v=Ewls1hVrtZ0` (`03:56`, both students presenting together).

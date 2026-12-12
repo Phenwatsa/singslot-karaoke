@@ -9,10 +9,10 @@
 
 | **Appendix** | **Document Title & Version** | **Repository Source** | **PDF Page** |
 | :---: | :--- | :--- | :---: |
-| **Appendix A** | Final Software Requirements Specification (`SRS v1.5.0`) | `docs/system-specifications/srs.md` | `[TBD]` |
-| **Appendix B** | Final Feature Inventory (`v1.5.0`, `F-01`–`F-14`) | `docs/system-specifications/features.md` | `[TBD]` |
-| **Appendix C** | Final System-Level Software Design Specification (`SDS v1.5.0`) | `docs/system-specifications/system-sds.md` | `[TBD]` |
-| **Appendix D** | Complete Sprint 1, Sprint 2 & Sprint 3 Feature Contracts, AC & STS | `docs/sprints/sprint-{1,2,3}/contracts.md` | `[TBD]` |
+| **Appendix A** | Final Software Requirements Specification (`SRS v1.5.0`) | `docs/system-specifications/srs.md` | `p. 33–41` |
+| **Appendix B** | Final Feature Inventory (`v1.5.0`, `F-01`–`F-14`) | `docs/system-specifications/features.md` | `p. 42–45` |
+| **Appendix C** | Final System-Level Software Design Specification (`SDS v1.5.0`) | `docs/system-specifications/system-sds.md` | `p. 46–56` |
+| **Appendix D** | Complete Sprint 1, Sprint 2 & Sprint 3 Feature Contracts, AC & STS | `docs/sprints/sprint-{1,2,3}/contracts.md` | `p. 57–84` |
 
 ---
 
@@ -52,4 +52,4 @@ Every baseline Functional Requirement, Business Rule, and Non-Functional Require
 | **NFR-02** (Auth & CORS Security) | Sprint 1–3 | `401`/`403` on protected routes + `CORS_ORIGIN` allowlist (`TD-01`) | `TEST-01b`, `01c`, `05b`, `07`–`14`, `14-POLISH` + Live GCP checks | PASS (TDD) (`v0.3.0-final` / `32b75c0`) |
 | **NFR-03** (ACID Transactions) | Sprint 1–2 | Fault-injection rollback leaves `0` orphaned rows | `TEST-04f`; `server/tests/booking.test.ts` | PASS (`v0.3.0-final` / `32b75c0`) |
 | **NFR-04** (Query Latency) | Sprint 2 | `GET /api/availability` `< 200 ms` with `>= 50` bookings | `TEST-03b`; `server/tests/sprint2.test.ts` (**Measured: `84 ms`** on 54 bookings) | PASS (`v0.3.0-final` / `32b75c0`) |
-| **NFR-05** (Container & Durability) | Lab 5–7 & Final | Multi-stage Docker + Cloud Run + Cloud SQL durability across restarts | `docker.test.ts`, `ready.test.ts`, `ci.test.ts`, `.github/workflows/deploy.yml` + Live GCP `/api/ready` (explicit revision ID & restart log pending Issue #61 handoff) | CI/Container: PASS (`32b75c0`); Restart Log: PENDING |
+| **NFR-05** (Container & Durability) | Lab 5–7 & Final | Multi-stage Docker + Cloud Run + Cloud SQL durability across restarts | `docker.test.ts`, `ready.test.ts`, `ci.test.ts`, `Deploy demo #8` (`singslot-00010-229`, `sha256:61422f66...`, Smoke Tests PASS + cross-revision Cloud SQL durability) | PASS (`v0.3.0-final` / `32b75c0`) |

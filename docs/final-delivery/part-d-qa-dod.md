@@ -92,7 +92,7 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 **Overall Independent UAT Summary (`v0.3.0-final` / `singslot-00010-229`, `12 December 2026`):**
 - **Total:** **20 / 20 PASS** (`Sprint 1: 6/6`, `Sprint 2: 7/7`, `Sprint 3: 7/7`), `0 FAIL`, `0 BLOCKED`, `0 Not Tested`.
 - **Acceptance Decision:** **ACCEPTED** — Signed off by **Pilaiwan Churdchu** (`@Pilaiwan3492`, `https://github.com/Pilaiwan3492`).
-- **Full Case-by-Case Independent UAT Record:** Archived in [`docs/final-delivery/uat-retest-v0.3.0-final.md`](./uat-retest-v0.3.0-final.md) (all 20 test items mapped to `UAT-01`–`UAT-07`).
+- **Full Case-by-Case Independent UAT Record:** Archived in [`docs/final-delivery/uat-retest-v0.3.0-final.md`](./uat-retest-v0.3.0-final.md) (all 20 test items assigned unique IDs: `UAT-01`, `UAT-02`, `UAT-03a`, `UAT-03b`, `UAT-04`, `UAT-05`, `UAT-06a`–`UAT-06g`, and `UAT-07a`–`UAT-07g`).
 
 ---
 
@@ -119,7 +119,7 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 
 | **DoD Dimension** | **Evidence on `v0.3.0-final` (`32b75c0`)** | **Status** |
 | :--- | :--- | :---: |
-| **1. Required Behavior** | All `14/14` baseline features (`F-01`–`F-14`), `14/14` FRs, `12/12` BRs, and `5/5` NFRs implemented and verified live on GCP. | **MET** |
+| **1. Required Behavior** | All `14/14` baseline features (`F-01`–`F-14`), `14/14` FRs, and `12/12` BRs are implemented and verified through automated tests (`148/148`) and live GCP checks as applicable; all `5/5` NFRs are verified through their specified automated, infrastructure, and deployment verification methods. | **MET** |
 | **2. Automated Tests & Regression** | `148/148` automated tests (`136` server + `12` client) passing 100% under `--runInBand`; `0` disabled/skipped tests; `0` TS/build errors. | **MET** |
 | **3. Peer Review & Integration** | Every PR into `sprint-1-staging` and `main` peer-reviewed with zero self-approvals; full audit trail in `docs/sprints/sprint-{1,2,3}/reviewer.md`. | **MET** |
 | **4. Independent Acceptance** | Lab 6 UAT signed off by Whatsss Team; `v0.3.0-final` (`singslot-00010-229`) independent re-test by **Pilaiwan Churdchu (`@Pilaiwan3492`, `2026-12-12`)** passed **20/20** (`Sprint 1: 6/6`, `Sprint 2: 7/7`, `Sprint 3: 7/7`, `0 FAIL`) — **ACCEPTED**. | **MET** |

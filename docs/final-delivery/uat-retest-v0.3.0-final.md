@@ -25,34 +25,34 @@
 | :-: | :---: | :--- | :--- | :---: |
 | 1 | `UAT-01` | Room Catalog | `F-02`, `FR-02`, `BR-12` (9 suites + flat hourly rates) | **PASS** |
 | 2 | `UAT-02` | Availability Matrix | `F-03`, `FR-03`, `BR-03`, `BR-04` (14 slots, cutoff/past) | **PASS** |
-| 3 | `UAT-03` | Room Booking | `F-04`, `FR-04`, `BR-01`–`BR-06`, `BR-12` (online booking + fare) | **PASS** |
+| 3 | `UAT-03a` | Room Booking | `F-04`, `FR-04`, `BR-01`–`BR-06`, `BR-12` (online booking + fare) | **PASS** |
 | 4 | `UAT-04` | Booking Persistence | `F-05`, `FR-05`, `BR-07` (My Bookings reload persistence) | **PASS** |
-| 5 | `UAT-03` | Peak Hour Limit | `F-04`, `BR-01` (Peak 18:00–22:00 max 3h cap) | **PASS** |
+| 5 | `UAT-03b` | Peak Hour Limit | `F-04`, `BR-01` (Peak 18:00–22:00 max 3h cap) | **PASS** |
 | 6 | `UAT-05` | Staff Master Schedule | `F-06`, `FR-06`, `BR-08` (9-room global schedule) | **PASS** |
 
 ### Sprint 2 — Operations Testing (`UAT-06`) — **PASS (7/7)**
 
 | # | Mapped UAT ID | Test Item | Target Scope | Result |
 | :-: | :---: | :--- | :--- | :---: |
-| 7 | `UAT-06` | Walk-in Counter | `F-07`, `FR-07` (Staff on-premise walk-in booking) | **PASS** |
-| 8 | `UAT-06` | Maintenance Block on Available Slots | `F-09`, `FR-08` (Create/remove `RoomBlock` on open slots) | **PASS** |
-| 9 | `UAT-06` | Maintenance Conflict Prevention | `F-09`, `BR-10` (Reject block overlapping `CONFIRMED` booking) | **PASS** |
-| 10 | `UAT-06` | Search and Filter | `F-10`, `FR-11` (Multi-criteria Staff booking search/filter) | **PASS** |
-| 11 | `UAT-06` | Booking Detail | `F-05`, `FR-05` (Booking detail inspection & breakdown) | **PASS** |
-| 12 | `UAT-06` | Booking Cancellation | `F-08`, `FR-09`, `BR-09` (24h policy & slot release) | **PASS** |
-| 13 | `UAT-06` | Booking Rescheduling | `F-08`, `FR-10`, `BR-09`, `BR-11` (24h policy & atomic slot swap) | **PASS** |
+| 7 | `UAT-06a` | Walk-in Counter | `F-07`, `FR-07` (Staff on-premise walk-in booking) | **PASS** |
+| 8 | `UAT-06b` | Maintenance Block on Available Slots | `F-09`, `FR-08` (Create/remove `RoomBlock` on open slots) | **PASS** |
+| 9 | `UAT-06c` | Maintenance Conflict Prevention | `F-09`, `BR-10` (Reject block overlapping `CONFIRMED` booking) | **PASS** |
+| 10 | `UAT-06d` | Search and Filter | `F-10`, `FR-11` (Multi-criteria Staff booking search/filter) | **PASS** |
+| 11 | `UAT-06e` | Booking Detail | `F-05`, `FR-05` (Booking detail inspection & breakdown) | **PASS** |
+| 12 | `UAT-06f` | Booking Cancellation | `F-08`, `FR-09`, `BR-09` (24h policy & slot release) | **PASS** |
+| 13 | `UAT-06g` | Booking Rescheduling | `F-08`, `FR-10`, `BR-09`, `BR-11` (24h policy & atomic slot swap) | **PASS** |
 
 ### Sprint 3 — Final Features Testing (`UAT-07`) — **PASS (7/7)**
 
 | # | Mapped UAT ID | Test Item | Target Scope | Result |
 | :-: | :---: | :--- | :--- | :---: |
-| 14 | `UAT-07` | Customer Registration | `F-11`, `FR-12`, `NFR-01` (Public self-registration) | **PASS** |
-| 15 | `UAT-07` | Login with Newly Registered Account | `F-01`, `F-11` (Authenticate newly registered `CUSTOMER`) | **PASS** |
-| 16 | `UAT-07` | Room Management | `F-12`, `FR-13`, `BR-08` (Staff Room Management table) | **PASS** |
-| 17 | `UAT-07` | Add / Edit Room | `F-12`, `FR-13` (Create room & update capacity/rate/description) | **PASS** |
-| 18 | `UAT-07` | Room Deactivation | `F-12`, `FR-13` (Soft-deactivate room `isActive = false`) | **PASS** |
-| 19 | `UAT-07` | Deactivated Room Visibility | `F-12`, `F-03` (Deactivated room excluded from availability) | **PASS** |
-| 20 | `UAT-07` | Analytics & Reports | `F-13`, `FR-14` (Occupancy rate, revenue, channel, peak hours) | **PASS** |
+| 14 | `UAT-07a` | Customer Registration | `F-11`, `FR-12`, `NFR-01` (Public self-registration) | **PASS** |
+| 15 | `UAT-07b` | Login with Newly Registered Account | `F-01`, `F-11` (Authenticate newly registered `CUSTOMER`) | **PASS** |
+| 16 | `UAT-07c` | Room Management | `F-12`, `FR-13`, `BR-08` (Staff Room Management table) | **PASS** |
+| 17 | `UAT-07d` | Add / Edit Room | `F-12`, `FR-13` (Create room & update capacity/rate/description) | **PASS** |
+| 18 | `UAT-07e` | Room Deactivation | `F-12`, `FR-13` (Soft-deactivate room `isActive = false`) | **PASS** |
+| 19 | `UAT-07f` | Deactivated Room Visibility | `F-12`, `F-03` (Deactivated room excluded from availability) | **PASS** |
+| 20 | `UAT-07g` | Analytics & Reports | `F-13`, `FR-14` (Occupancy rate, revenue, channel, peak hours) | **PASS** |
 
 ---
 

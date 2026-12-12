@@ -3,7 +3,10 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
 > **Topic 1:** Appointment and Scheduling System  
 > **Team:** 2 Students (@Phenwatsa & @lephirada)  
-> **Status:** Final Integrated Release **`v0.3.0-final`** (`main` commit `32b75c0` — All Sprints 1–3 `F-01`–`F-14`, Labs 5–7, and `TD-01` CORS Hardening Complete; `148/148` Automated Tests Passing)  
+> **Final Release:** **`v0.3.0-final`** (`main` commit `32b75c0`, Release PR #66, Cloud Run revision `singslot-00010-229`)  
+> **Live GCP Cloud Run URL:** https://singslot-4o7kwmd5ma-as.a.run.app  
+> **Final Demonstration Video (Unlisted, 03:56):** https://www.youtube.com/watch?v=Ewls1hVrtZ0  
+> **Verification Status:** `14/14` Features (`F-01`–`F-14`) & `TD-01` Complete | `148/148` Automated Tests PASS (`--runInBand`) | Independent UAT **`20/20` PASS — ACCEPTED** (`@Pilaiwan3492`, `2026-12-12`) | Product DoD `6/6` MET  
 
 ---
 
@@ -23,6 +26,8 @@ All formal software engineering specifications and sprint artifacts are maintain
 - [**System-Level Design Specification (SDS)**](./docs/system-specifications/system-sds.md): Decoupled architecture, ERD, database constraints, `users` → `rooms` pessimistic locking strategy, CORS allowlist (`TD-01`), API/RBAC matrix, and Cloud Run deployment design (`v1.5.0`).
 - [**Three-Sprint Development Plan**](./docs/sprints/plan.md): 3-sprint roadmap and milestone plan.
 - [**Sprint Engineering Contracts**](./docs/sprints/sprint-1/contracts.md): [Sprint 1](./docs/sprints/sprint-1/contracts.md), [Sprint 2](./docs/sprints/sprint-2/contracts.md), [Sprint 3](./docs/sprints/sprint-3/contracts.md), and [Sprint 3 Remaining Work](./docs/sprints/sprint-3/remaining-work.md).
+- [**Final Project Delivery Package (Parts A–E & UAT)**](./docs/final-delivery/part-a-working-product.md): [Part A — Working Product](./docs/final-delivery/part-a-working-product.md), [Part B — Process Evidence](./docs/final-delivery/part-b-process-evidence.md), [Part C — Traceability](./docs/final-delivery/part-c-traceability.md), [Part D — QA & Product DoD](./docs/final-delivery/part-d-qa-dod.md), [Part E — Demo Video](./docs/final-delivery/part-e-video-script.md), and [Independent UAT Re-test Record (`20/20` ACCEPTED)](./docs/final-delivery/uat-retest-v0.3.0-final.md).
+- [**Peer Review Audit Logs**](./docs/sprints/sprint-3/reviewer.md): [Sprint 1](./docs/sprints/sprint-1/reviewer.md), [Sprint 2](./docs/sprints/sprint-2/reviewer.md), [Sprint 3 & Final Delivery (PRs #54–#67)](./docs/sprints/sprint-3/reviewer.md), and [Lab 7](./docs/labs/lab-07/reviewer.md).
 - [**Team & Agent Working Rules**](./AGENTS.md): Hardware memory guards (M1 8GB RAM), Git protocols, TDD rules, and UI layout conventions.
 - [**AI Usage & Governance Logs**](./docs/ai-use.md): Representative prompt disclosures across Sprints 1–3 and Labs 5–7.
 

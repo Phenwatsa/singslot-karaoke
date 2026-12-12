@@ -1,9 +1,9 @@
-# Sprint 3 & Deliverable 2 Peer Review Record & Audit Trail
+# Sprint 3 & Final Delivery Peer Review Record & Audit Trail
 
 ## Project: SingSlot — Karaoke Room Reservation & Management System
 
 **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (1/2026)  
-**Target:** Deliverable 2 — Sprint 3 Progress (`F-11`), Traceability (`v1.4.0`), and Staging Candidate Integration  
+**Target:** Deliverable 2 (`v0.3.0-rc1`) & Final Project Delivery (`v0.3.0-final`, `F-11`–`F-14`, `TD-01`, Final Docs Package)  
 **Team Members:** `@Phenwatsa` & `@lephirada` (Equal Engineering Partners)  
 **Repository:** `https://github.com/Phenwatsa/singslot-karaoke`
 
@@ -24,7 +24,9 @@
 | **D2 Issue 3** (#44) | `[D2 - Issue 3] Implement Sprint 3 Self-Registration (F-11), Update Traceability Docs & Deploy GCP Candidate` | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-and-d2-release` | [PR #54](https://github.com/Phenwatsa/singslot-karaoke/pull/54) (`sprint-1-staging`) $\rightarrow$ [PR #57](https://github.com/Phenwatsa/singslot-karaoke/pull/57) (`main`, `v0.3.0-rc1`) |  **Merged**  | **Approved (`64c0106`)** |
 | **Final Issue 1** (#58) | `[Final - Issue 1] Implement Room Management CRUD (F-12)`                                                | `@Phenwatsa`  | `@lephirada` | `feat/sprint3-room-crud`      | [PR #63](https://github.com/Phenwatsa/singslot-karaoke/pull/63) (`sprint-1-staging`) |  **Merged**  | **Approved (`064e8fb`)** |
 | **Final Issue 2** (#59) | `[Final - Issue 2] Implement Occupancy & Summary Reports (F-13)`                                          | `@lephirada`  | `@Phenwatsa` | `feat/sprint3-occupancy-reports` | [PR #64](https://github.com/Phenwatsa/singslot-karaoke/pull/64) (`sprint-1-staging`) |  **Merged**  | **Approved (`72acbbd`)** |
-| **Final Issue 3** (#60) | `[Final - Issue 3] CORS Hardening (TD-01) & Final UI Polish (F-14)`                                       | `@Phenwatsa`  | `@lephirada` | `fix/sprint3-cors-hardening-polish` | [PR #65](https://github.com/Phenwatsa/singslot-karaoke/pull/65) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`3791a55`)** |
+| **Final Issue 3** (#60) | `[Final - Issue 3] CORS Hardening (TD-01) & Final UI Polish (F-14)`                                       | `@Phenwatsa`  | `@lephirada` | `fix/sprint3-cors-hardening-polish` | [PR #65](https://github.com/Phenwatsa/singslot-karaoke/pull/65) (`sprint-1-staging`) |  **Merged**  | **Approved (`3791a55`)** |
+| **Final Issue 4** (#61) | `[Final - Issue 4] Final Integrated Release (v0.3.0-final) & GCP Cloud Run Deployment`                    | `@lephirada`  | `@Phenwatsa` | `sprint-1-staging`            | [PR #66](https://github.com/Phenwatsa/singslot-karaoke/pull/66) (`main`, `v0.3.0-final`) |  **Merged**  | **Approved (`32b75c0`)** |
+| **Final Issue 5** (#62) | `[Final - Issue 5] Final Documentation Sync, Traceability & Delivery Package (Parts A–E)`                 | `@Phenwatsa`  | `@lephirada` | `docs/final-delivery-package` | [PR #67](https://github.com/Phenwatsa/singslot-karaoke/pull/67) (`sprint-1-staging`) | **Approved** | **Ready to Merge (`2026-12-12`)** |
 
 ---
 
@@ -180,4 +182,62 @@
 
   > Thank you `@lephirada` for the thorough review and approval! Recorded the full peer review trail and approval verdict for PR #65 in `docs/sprints/sprint-3/reviewer.md`. Merging into `sprint-1-staging` now to prepare for Final Release (Issue #61).
 
-- **Outcome:** PR #65 approved by `@lephirada` on `2026-12-10` (`3791a55`) and cleared for merge into `sprint-1-staging`.
+- **Outcome:** PR #65 approved by `@lephirada` on `2026-12-10` (`3791a55`) and merged into `sprint-1-staging` (`94f55ad`).
+
+
+---
+
+### 📌 Final — Issue 4 (#61): Final Integrated Release (`v0.3.0-final`) & GCP Cloud Run Deployment
+
+- **GitHub Issue:** [Issue #61](https://github.com/Phenwatsa/singslot-karaoke/issues/61)
+- **PR Link:** [PR #66](https://github.com/Phenwatsa/singslot-karaoke/pull/66)
+- **Branch:** `sprint-1-staging` $\rightarrow$ `main`
+- **Primary Owner:** `@lephirada`
+- **Reviewer:** `@Phenwatsa`
+- **Merge Commit & Tag:** `32b75c0` (`v0.3.0-final`)
+- **Review Date:** `2026-12-11`
+- **Status:** **Merged**
+- **Verdict:** **Approved & Deployed**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@Phenwatsa`) — Release Approval (`2026-12-11`):**
+  > Approved promotion of integrated `sprint-1-staging` (`94f55ad`, containing `F-11` PR #54, `F-12` PR #63, `F-13` PR #64, and `F-14`/`TD-01` PR #65) to `main` as `v0.3.0-final`. All `148/148` automated tests (`136` server + `12` client under `--runInBand`) and CI & Docker Build checks passed.
+
+- **Post-Deployment Verification:**
+  > GitHub Actions `Deploy demo #8` succeeded (`4m 40s`), deploying immutable image `sha256:61422f660ad25d54afafce9dd347b628dd8dcc7bfbd1bbed26258ac714ace1a4` to Cloud Run revision **`singslot-00010-229`** (`https://singslot-4o7kwmd5ma-as.a.run.app`) with automated Smoke Tests PASS (`Health, Readiness/DB, Static HTML, 9 Seeded Rooms`).
+
+- **Outcome:** PR #66 merged to `main` (`32b75c0`), tagged `v0.3.0-final`, and verified live on GCP Cloud Run (`singslot-00010-229`).
+
+
+---
+
+### 📌 Final — Issue 5 (#62): Final Documentation Sync, Traceability & Delivery Package (Parts A–E)
+
+- **GitHub Issue:** [Issue #62](https://github.com/Phenwatsa/singslot-karaoke/issues/62)
+- **PR Link:** [PR #67](https://github.com/Phenwatsa/singslot-karaoke/pull/67)
+- **Branch:** `docs/final-delivery-package`
+- **Primary Owner:** `@Phenwatsa`
+- **Reviewer:** `@lephirada`
+- **PR Target:** `sprint-1-staging`
+- **Review Date:** `2026-12-12`
+- **Status:** **Approved**
+- **Verdict:** **Ready to Merge**
+
+#### 🔍 Review Discussion & Verification Notes
+
+- **Reviewer (`@lephirada`) — Final Approval (`2026-12-12`):**
+
+  > Reviewed PR [#67](https://github.com/Phenwatsa/singslot-karaoke/pull/67) against the Final Delivery requirements (Parts A–E) and Issue [#62](https://github.com/Phenwatsa/singslot-karaoke/issues/62).
+  > Verified that the documentation and final delivery materials are aligned with the project requirements.
+  > Confirmed that the UAT test IDs are unique and consistently referenced.
+  > Confirmed that the verification claims in Part D distinguish automated tests, infrastructure checks, and live deployment evidence accurately.
+  > Confirmed that the latest CI checks passed.
+  > Confirmed that the final demo video and delivery materials are included in the documented submission plan.
+  > No blocking issues found. The remaining final PDF upload to LEB2 is part of the final submission process.
+  - **Status:** **Approved**
+
+- **Developer Response (`@Phenwatsa`):**
+  > Thank you `@lephirada` for the thorough review and approval! Recorded the complete Sprint 3 & Final Delivery peer review trail (PRs #63–#67) in `docs/sprints/sprint-3/reviewer.md` and synced `README.md`. Merging into `sprint-1-staging` now, followed by the docs-only Release PR to `main` and LEB2 final PDF submission.
+
+- **Outcome:** PR #67 approved by `@lephirada` on `2026-12-12` and cleared for merge into `sprint-1-staging`.

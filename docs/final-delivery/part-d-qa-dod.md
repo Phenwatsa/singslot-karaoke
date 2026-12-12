@@ -92,6 +92,7 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 **Overall Independent UAT Summary (`v0.3.0-final` / `singslot-00010-229`, `12 December 2026`):**
 - **Total:** **20 / 20 PASS** (`Sprint 1: 6/6`, `Sprint 2: 7/7`, `Sprint 3: 7/7`), `0 FAIL`, `0 BLOCKED`, `0 Not Tested`.
 - **Acceptance Decision:** **ACCEPTED** — Signed off by **Pilaiwan Churdchu** (`@Pilaiwan3492`, `https://github.com/Pilaiwan3492`).
+- **Full Case-by-Case Independent UAT Record:** Archived in [`docs/final-delivery/uat-retest-v0.3.0-final.md`](./uat-retest-v0.3.0-final.md) (all 20 test items mapped to `UAT-01`–`UAT-07`).
 
 ---
 
@@ -135,7 +136,14 @@ it('TEST-13: rejects unauthenticated (401) and CUSTOMER (403) requests on POST, 
 - **Immutable Image Digest:** `sha256:61422f660ad25d54afafce9dd347b628dd8dcc7bfbd1bbed26258ac714ace1a4`
 - **Active Cloud Run Revision:** **`singslot-00010-229`** (100% traffic)
 - **Automated Post-Deployment Smoke Tests:** `Passed (Health, Readiness/DB, Static HTML, 9 Seeded Rooms)` plus live `/api/ready` `200`, booking `BK-20261220-WC5A`, and live `401`/`403`/`400` security checks (Part A §A.3).
-- **Durability Across Redeployment / Revision Rollout:** Redeploying the Cloud Run service through new container revisions (`singslot-00005-26q` [Lab 6] -> `singslot-00007-vd5` [Sprint 2] -> **`singslot-00010-229`** [`v0.3.0-final`]) preserved all prior Cloud SQL PostgreSQL records intact: reservations `BK-20261122-LB00` (created on `singslot-00005-26q`) and `BK-20261220-HQL6` (created on `singslot-00007-vd5`) remain retrievable alongside new booking `BK-20261220-WC5A` on revision `singslot-00010-229` (Figure A.2).
+- **Durability Across Redeployment / Revision Rollout (Before -> Redeploy -> After Evidence Chain):**
+
+| Stage | Date (UTC/ICT) | Cloud Run Revision & Commit | Action / Persisted Booking Code | Verifiable Evidence |
+| :---: | :---: | :--- | :--- | :--- |
+| **1. Before (Create on Old Revision)** | `2026-11-22` | `singslot-00005-26q` (`f3eb92d4`, Lab 6) | Created reservation **`BK-20261122-LB00`** (`S01`, `10:00–12:00`, `2 Guests`, `฿400`) in Cloud SQL PostgreSQL. | `docs/labs/lab-06/resolution-retest.md` |
+| **2. Intermediate Redeploy** | `2026-11-26` | `singslot-00007-vd5` (`6d0f23c`, Sprint 2) | Service redeployed to new container image; created reservation **`BK-20261220-HQL6`** (`M01`, `12:00–14:00`, `4 Guests`, `฿700`, later `CANCELLED`). | Cloud SQL history retained across rollout |
+| **3. Final Redeploy (New Container)** | `2026-12-11` | **`singslot-00010-229`** (`32b75c0`, `v0.3.0-final`) | GitHub Actions `Deploy demo #8` (`4m 40s`) built immutable image `sha256:61422f66...`, ran `singslot-migrate`, replaced container revision, and passed smoke tests. | **Figure D.1** (`docs/screenshots/final-release/09_gcp_deploy_summary_00010_229.png`) |
+| **4. After (Read Back on New Revision)** | `2026-12-11` | **`singslot-00010-229`** (`32b75c0`, `v0.3.0-final`) | After browser reload and `GET /api/bookings/my` on `singslot-00010-229`, **both historical records (`BK-20261122-LB00` and `BK-20261220-HQL6`) were retrieved intact** alongside newly created **`BK-20261220-WC5A`** (`M03`, `14:00–17:00`, `฿1,050`). | **Figure A.2** (`docs/screenshots/final-release/02_gcp_my_bookings_persistence.png`) & **Part A §A.3 Check #3** |
 
 ![Figure D.1 — GitHub Actions Deploy demo #8 Summary (Cloud Run Revision singslot-00010-229)](../screenshots/final-release/09_gcp_deploy_summary_00010_229.png)
 

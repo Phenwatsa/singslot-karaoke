@@ -9,7 +9,9 @@
 
 ## A.1 Complete Product Feature & Completion Table (Sprints 1–3)
 
-All 14 baseline features (`F-01`–`F-14`), 14 functional requirements (`FR-01`–`FR-14`), 12 business rules (`BR-01`–`BR-12`), 5 non-functional requirements (`NFR-01`–`NFR-05`), and the Lab 6 enhancement (`DEF-SS-04 (4B)` / `TD-01`) are **100% implemented, tested (`148/148`), and verified live on `v0.3.0-final`**.
+All 14 baseline features (`F-01`–`F-14`), 14 functional requirements (`FR-01`–`FR-14`), 12 business rules (`BR-01`–`BR-12`), 5 non-functional requirements (`NFR-01`–`NFR-05`), and the Lab 6 enhancement (`DEF-SS-04 (4B)` / `TD-01`) are **100% implemented** on `v0.3.0-final` (`32b75c0`):
+- **Automated Verification (`148/148` PASS under `--runInBand`):** Verifies all `14/14` FRs, `12/12` BRs, and `5/5` NFRs — including database-level `NFR-01` bcrypt inspection (`TEST-01d`, `TEST-12`), `NFR-03` ACID fault-injection rollback (`TEST-04f`), `NFR-04` query latency benchmark (`TEST-03b`: `84 ms < 200 ms`), and `NFR-05` Docker/readiness tests.
+- **Live GCP Cloud Run Verification (`singslot-00010-229`):** Verifies end-to-end UI workflows (`Figures A.1–A.6`, `A.9–A.13`), live backend `200`/`401`/`403`/`400` security & rule enforcement (`Figures A.7–A.8`), post-deploy smoke tests (`Figure D.1`), and Independent UAT acceptance (`20/20 PASS`, `docs/final-delivery/uat-retest-v0.3.0-final.md`).
 
 | Feature ID | Feature Name | Linked Req / BR / NFR | Sprint | Final Status (`v0.3.0-final`) | Verification Evidence |
 | :---: | :--- | :--- | :---: | :---: | :--- |

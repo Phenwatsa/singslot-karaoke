@@ -1,7 +1,7 @@
 # Part C — Final Requirements and Verification Traceability (20 Points)
 
 **Assessed Final Release:** `v0.3.0-final` (`main` commit `32b75c0`, Release PR #66)  
-**Complete Specification Documents:** Embedded directly in this PDF under **Appendices A–D** (see cross-reference table below).
+**Complete Specification Documents:** Embedded directly in the submitted LEB2 PDF (`final_sec131_singslot.pdf`, exported from the team's assembled Google Doc; binary PDF is submitted directly to LEB2 rather than committed to Git) under **Appendices A–D** (see cross-reference table below).
 
 ---
 

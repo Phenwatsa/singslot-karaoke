@@ -1,8 +1,8 @@
 # System-Level Software Design Specification (SDS)
 ## Project: SingSlot — Karaoke Room Reservation & Management System
 **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents  
-**Document Version:** 1.4.0 (Deliverable 2 Staging Candidate — `feat/sprint3-and-d2-release`; target release `v0.3.0-rc1`)  
-**Date:** 27 November 2026  
+**Document Version:** 1.5.0 (Final Integrated Product Release — `v0.3.0-final` / `main` commit `32b75c0`)  
+**Date:** 11 December 2026  
 
 ---
 
@@ -15,16 +15,16 @@ SingSlot implements a **Decoupled Full-Stack Architecture** composed of three di
 |                             Client Layer                              |
 |   React (Vite) + TypeScript + Tailwind CSS + Lucide Icons             |
 |   - Centralized Layout Shell: AppLayout, PageHeader, GlassCard        |
-|   - Customer Portal: Catalog, Availability Grid, Online Booking, My Bookings |
-|   - Staff Cashier Portal: Master Schedule Grid                        |
+|   - Customer Portal: Register/Login, Catalog, Availability Grid, Online Booking, My Bookings, Cancel/Reschedule |
+|   - Staff Cashier Portal: Master Schedule & Search, Walk-in Counter, Maintenance Blocks, Room CRUD, Analytics |
 +----------------------------------+------------------------------------+
                                    | HTTP / HTTPS (RESTful JSON API)
                                    v
 +----------------------------------+------------------------------------+
 |                       API & Application Layer                         |
 |   Node.js + Express.js (TypeScript)                                   |
-|   - Auth & RBAC Middleware: verifyToken, requireRole('STAFF')         |
-|   - Domain Services: BookingService, AvailabilityService, RoomService  |
+|   - Security Middleware: corsOptionsDelegate (CORS_ORIGIN allowlist), verifyToken, requireRole('STAFF') |
+|   - Domain Controllers: Auth, Booking, Availability, Room, RoomBlock, Report |
 |   - Validation & Concurrency Enforcement Engine                       |
 +----------------------------------+------------------------------------+
                                    | Prisma ORM (Type-Safe Data Access)
@@ -279,7 +279,11 @@ model RoomBlock {
 | `/api/auth/login` | POST | Allowed | Allowed | Allowed | Public authentication endpoint |
 | `/api/auth/logout` | POST | Blocked | Allowed | Allowed | Discards token on client; server returns 200 |
 | `/api/auth/me` | GET | Blocked | Allowed | Allowed | Returns authenticated caller's identity |
-| `/api/rooms` | GET | Allowed | Allowed | Allowed | Public room fleet query (with `hourlyRate`) |
+| `/api/rooms` | GET | Allowed | Allowed | Allowed | Public active room fleet query (`isActive: true`, with `hourlyRate`); `?includeInactive=true` requires valid `STAFF` JWT (`401`/`403` otherwise) |
+| `/api/rooms` | POST | Blocked | Blocked | Allowed | Staff creates room (`F-12`, `201 Created`, unique `roomNumber` → `409 ROOM_ALREADY_EXISTS`) |
+| `/api/rooms/:id` | PATCH | Blocked | Blocked | Allowed | Staff updates `capacity`, `hourlyRate`, `description`, or `isActive` (`F-12`, Contract 11 §2.2) |
+| `/api/rooms/:id` | DELETE | Blocked | Blocked | Allowed | Staff soft-deactivates room (`isActive = false`, `200 OK`), preserving historical `Booking` rows (`onDelete: Restrict`) |
+| `/api/reports/summary` | GET | Blocked | Blocked | Allowed | Staff occupancy, revenue, channel, peak-slot, and per-room analytics (`F-13`, `startDate <= endDate`) |
 | `/api/availability` | GET | Allowed | Allowed | Allowed | Public server-calculated availability (`isWithinCutoff`, `isPast`, `hourlyRate`) |
 | `/api/bookings/online` | POST | Blocked | Allowed | Blocked | Customer submits online reservation (`userId == req.user.id`, Lab 7 rules & `BR-12` `totalPrice`) |
 | `/api/bookings/walk-in` | POST | Blocked | Blocked | Allowed | Staff walk-in counter (`F-07`, `!isPast` only, exempt from online-only Lab 7 rules) |
@@ -312,22 +316,28 @@ All endpoints return consistent JSON error envelopes:
 * **Standard Error Codes:**
   * `400 Bad Request`: `INVALID_INPUT`, `CANNOT_BOOK_PAST_SLOT`, `EXCEEDS_CAPACITY`, `INVALID_DURATION`, `PEAK_DURATION_EXCEEDED`, `CANCELLATION_WINDOW_EXPIRED`
   * `401 Unauthorized`: `UNAUTHENTICATED`, `INVALID_CREDENTIALS`, `TOKEN_EXPIRED`
-  * `403 Forbidden`: `FORBIDDEN`
+  * `403 Forbidden`: `FORBIDDEN`, `CORS_ORIGIN_NOT_ALLOWED`
   * `404 Not Found`: `ROOM_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_FOUND`
-  * `409 Conflict`: `SLOT_CONFLICT`, `DAILY_QUOTA_EXCEEDED`, `CONCURRENT_LOCK_FAILED`, `BLOCK_CONFLICT`, `BLOCK_ALREADY_EXISTS`, `BOOKING_ALREADY_CANCELLED`, `EMAIL_ALREADY_EXISTS`
+  * `409 Conflict`: `SLOT_CONFLICT`, `DAILY_QUOTA_EXCEEDED`, `CONCURRENT_LOCK_FAILED`, `BLOCK_CONFLICT`, `BLOCK_ALREADY_EXISTS`, `BOOKING_ALREADY_CANCELLED`, `EMAIL_ALREADY_EXISTS`, `ROOM_ALREADY_EXISTS`
 
 ---
 
 ## 4. Configuration & Deployment Design
 
-### 4.1 Environment Configuration
-Externalized in `.env` (git-ignored, `.env.example` committed):
-* `PORT`: Server port (default: `5001`).
-* `DATABASE_URL`: `postgresql://postgres:postgres@localhost:5432/singslot_dev`
-* `JWT_SECRET`: 256-bit cryptographic signing secret.
+### 4.1 Environment Configuration (Twelve-Factor Compliant)
+Externalized in `.env` (git-ignored; synthetic `.env.example` and `server/.env.example` committed with zero real secrets):
+* `PORT`: Server port (`5001` local dev; `8080` injected automatically by Cloud Run in production).
+* `DATABASE_URL`: PostgreSQL connection string (`postgresql://postgres:postgres@localhost:5432/singslot_dev?schema=public` locally; Cloud SQL Unix socket in production via GCP Secret Manager).
+* `JWT_SECRET`: 256-bit cryptographic signing secret (fail-fast startup validation aborts if unset/empty).
+* `STAFF_PASSWORD` / `CUSTOMER_PASSWORD`: Idempotent seed credentials mounted strictly into `singslot-migrate` via Secret Manager in production.
+* `CORS_ORIGIN` (alias `CORS_ORIGINS`): Comma-separated origin allowlist (`DEF-SS-04 (4B)` / `TD-01` resolved). Wildcard `*` is explicitly rejected; true same-origin requests and headerless health probes are permitted; disallowed origins return `403 CORS_ORIGIN_NOT_ALLOWED`.
 * `NODE_ENV`: `development` | `test` | `production`
 
-### 4.2 Docker Packaging Plan (Lab 5 Alignment)
-* Standalone backend container with PostgreSQL connection string injection.
-* React client containerized and served via Nginx.
-* Fully prepared for GCP Cloud Run and Cloud SQL deployment in Lab 5.
+### 4.2 Production Container & GCP Cloud Run Deployment Architecture
+* **Unified Multi-Stage Dockerfile (`Dockerfile`):**
+  1. `client-builder`: Builds React/Vite static bundle (`client/dist`) with same-origin API routing.
+  2. `server-builder`: Compiles Express TypeScript (`server/dist`) and generates Prisma Client.
+  3. `production`: Non-root `USER node` image serving both `/api/*` and static SPA fallback on port `8080`, exposing `/api/health` and single-flight DB readiness probe `/api/ready`.
+* **GCP Cloud Run + Cloud SQL (`asia-southeast1`):**
+  - Persistent PostgreSQL 16 instance on Cloud SQL provides durable storage across Cloud Run revision restarts and redeployments (`NFR-05`).
+  - Automated CI/CD (`.github/workflows/ci-docker.yml` and `.github/workflows/deploy.yml`) executes typechecks, `148/148` automated tests (`--runInBand`), Docker build, immutable Artifact Registry image pinning, Cloud Run Job migration (`singslot-migrate`), Cloud Run service rollout, and post-deployment smoke tests (`deploy/smoke_test.py`).
